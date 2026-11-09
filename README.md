@@ -16,7 +16,7 @@ core/
   system-configs/        machine policy
   packages/              core AUR application list
 desktops/hyprland/       shared Hyprland configuration, source pins and patches
-desktops/kde/            KDE login/session setup
+desktops/kde/            KDE login/session setup and wallpaper picker
 components/qswitch/      optional existing graphical Quickshell switcher
 themes/current/          saved appearance, panel layout, assets and theme packages
 install/                 separate shell entry points
@@ -51,6 +51,7 @@ open the graphical administrator prompt.
 | `./install/hyprland-packages.sh` | Hyprland desktop dependencies via graphical approval |
 | `./install/hyprland.sh` | Shared Hyprland setup and Blue/Charcoal presets |
 | `./install/kde.sh` | KDE shortcuts, keyboard and personal KConfig settings |
+| `./install/kde-wallpapers.sh` | KDE-only [wallpaper picker and shortcuts](desktops/kde/wallpapers/README.md) |
 | `./install/kde.sh --system` | Existing SDDM/Wayland login setup |
 | `./install/theme.sh` | Saved appearance, then reassert core settings |
 | `./install/aur.sh core` | Core AUR applications |

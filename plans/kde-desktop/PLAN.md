@@ -2,28 +2,24 @@
 
 ## Authority and ownership
 
-Canonical plan: `/home/tommy/projects/dotfiles/plans/kde-desktop/PLAN.md`.
+Canonical plan: `/home/tommy/projects/dotfiles.worktrees/Feature-KdeWallpaperSwitcher/plans/kde-desktop/PLAN.md`.
 Repository: `/home/tommy/projects/dotfiles`.
 Research assets and prior backups remain outside Git at
 `/home/tommy/.local/state/dotfiles/trials/kde-theme-research/`.
 
-This plan continues the original KDE research goal and records the user's later
-corrections in the same owner. Latest request explicitly authorises adding
-Firefox as the default browser and consistent native window controls to the
-plan. Planning and read-only diagnosis are authorised for these additions;
-this request does not authorise changing live browser defaults/preferences,
-installing a switcher or applying a wallpaper yet. Earlier Kitty adjustments
-and Konsole removal were separately authorised and completed below.
+The user's latest “yep” authorises installing the bounded KDE wallpaper
+switcher: a thumbnail picker for the five selected images and next/previous
+shortcuts. Retain panel, window controls, terminal, browser and Hyprland settings.
+Firefox defaults/native decorations and the panel reference remain deferred.
 
-KDE-specific runtime integration belongs under `desktops/kde/`, the existing
-KDE section in this repository. Shared behaviour and existing appearance files
-retain their established owners; do not add competing configuration sources.
-Hyprland remains a separate workstream and must not be changed.
-Do not publish this plan or code without explicit delivery authority.
-
-Current phase: bounded planning/diagnosis, lane L3, because the native Firefox
-mechanism and restrained switcher integration require compatibility decisions.
-No model switch or independent execution owner is claimed.
+Execution checkout: `/home/tommy/projects/dotfiles.worktrees/Feature-KdeWallpaperSwitcher`.
+Branch: `Feature/KdeWallpaperSwitcher`, dependent on parent
+`Refactor/AgentKeepAwake` at `48d643cba407e2c36cb75c4a805ea8fd3dc38c98`:
+the parent owns the accepted terminal configuration, repository layout and plan.
+Isolation preserves unrelated live-linked KDE edits in the parent checkout.
+No publication is authorised. Runtime/large artwork stay outside Git.
+Current phase: specified implementation and validation, lane L4. Repository engineering runtime and native session-directory retargeting are unavailable; operations use
+absolute checkout paths in this session. No model switch is claimed.
 
 ## Context
 
@@ -53,23 +49,14 @@ CLAUDE.md symlinks, unrelated changes, running sessions and browser data.
 Work in baby steps, one small reviewed change at a time. The video-inspired
 panel refresh below is a deferred idea, not current implementation scope.
 
-1. Review the browser/defaults and native-decoration proposal below with Tommy.
-   Before live changes, resolve the existing delivery checkout and preserve
-   unrelated KDE edits. Planning-only work stops before application.
-2. Once implementation is authorised, validate Firefox's native-decoration
-   path in a disposable profile on the current Plasma Wayland session. Confirm
-   matching close/minimise/maximise controls and no duplicate button rows.
-   Do not restart the user's real Firefox session without arranging it.
-3. Implement the approved defaults and decoration integration declaratively,
-   keeping KDE-only settings scoped to Plasma and generic preferences in their
-   existing owner. Verify idempotence, rollback and no Hyprland regression.
-4. Adapt the researched picker/collection model as a KDE-owned component:
-   thumbnails plus next/previous wallpaper actions, optional native wallpaper
-   accent, stable panel/window layout and Kitty contrast. Do not run the broad
-   plasma-themer installer as-is. Verify against local Plasma 6.8.2.
-5. Five wallpapers are now selected and their ultrawide files are prepared
-   (see Selected collection below). Review the exports before live wallpaper
-   application. No launcher replacement or switcher installation yet.
+1. Implement the small KDE-owned picker and next/previous actions under
+   `desktops/kde/wallpapers/`; use native wallpaper APIs, not the upstream
+   plasma-themer installer or its application recolouring handlers.
+2. Test cycling, failure handling, state recovery and installation idempotence;
+   register three non-conflicting shortcuts and verify against Plasma 6.8.2.
+3. Verify live cycling/readback and restore the original wallpaper; open the
+   picker for Tommy. Record results and commit only the switcher delivery slice.
+4. Browser defaults/decorations and panel work await separate selection.
 
 ## Pickup
 
@@ -198,9 +185,9 @@ revisit this reference only when that small work item is selected.
 ## Selected collection — 2026-11-09
 
 Tommy explicitly selected the following five Alpha Coders images and asked to
-make them ultrawide. This authorises downloading the originals and generating
-side extensions; it does not authorise installing the switcher, changing the
-panel/browser/launcher, or applying a live wallpaper.
+make them ultrawide. This originally authorised downloading the originals and generating
+side extensions. The later switcher approval is recorded in Authority above;
+panel/browser/launcher appearance changes remain outside that approval.
 
 | Source ID | Title | Artist credited by source |
 | --- | --- | --- |
@@ -224,3 +211,21 @@ removed. The train-station artwork is nearly square and required substantially
 more side extension than the other four. Generated subjects and scenes were
 visually checked; originals remain available for comparison. No live desktop,
 Firefox, launcher or Hyprland configuration was changed by this preparation.
+
+## Switcher implementation checkpoint
+
+Implemented the KDE-only PyQt6 picker, portable five-image manifest, locked
+next/previous commands, original-wallpaper restore, separate installer and
+three desktop launchers. Artwork remains outside Git. Shortcuts use
+Meta+Alt+W / Meta+Alt+PgDown / Meta+Alt+PgUp; KWin already owns the arrow-key
+variants, which were preserved. Installer rejects unrelated occupied shortcuts.
+
+Validation on Plasma 6.8.2: eight focused tests passed; Qt offscreen render
+visually inspected with all five thumbnails, preview navigation verified not
+to apply; shell syntax and diff whitespace passed. Live installer rerun passed.
+All five wallpapers applied/read back correctly through KDE; registered next
+and previous actions invoked through KGlobalAccel cycled and wrapped correctly.
+Original animated wallpaper restored and its plugin/settings readback matched
+the starting snapshot. Physical keypress delivery has not been simulated.
+No panel/browser/terminal/Hyprland settings were edited by this component.
+Review pending before final completion.

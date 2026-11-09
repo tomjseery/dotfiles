@@ -1,0 +1,35 @@
+{
+  "asset_root": "~/Pictures/Wallpapers/selected",
+  "wallpapers": [
+    {
+      "id": "1359466",
+      "title": "Skybound Serenity",
+      "file": "ultrawide/skybound-serenity-1359466-2560x1080.png",
+      "source": "https://wall.alphacoders.com/big.php?i=1359466"
+    },
+    {
+      "id": "1407458",
+      "title": "Hatsune Miku Glitch",
+      "file": "ultrawide/hatsune-miku-glitch-1407458-2560x1080.png",
+      "source": "https://wall.alphacoders.com/big.php?i=1407458"
+    },
+    {
+      "id": "1358147",
+      "title": "Anime Girl in Blue",
+      "file": "ultrawide/anime-girl-in-blue-1358147-2560x1080.png",
+      "source": "https://wall.alphacoders.com/big.php?i=1358147"
+    },
+    {
+      "id": "1384235",
+      "title": "Aesthetic Gaming Lofi",
+      "file": "ultrawide/aesthetic-gaming-lofi-1384235-2560x1080.png",
+      "source": "https://wall.alphacoders.com/big.php?i=1384235"
+    },
+    {
+      "id": "1314137",
+      "title": "Serene Anime Girl at Train Station",
+      "file": "ultrawide/train-station-1314137-2560x1080.png",
+      "source": "https://wall.alphacoders.com/big.php?i=1314137"
+    }
+  ]
+}
