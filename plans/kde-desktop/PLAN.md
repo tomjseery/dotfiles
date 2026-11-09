@@ -475,3 +475,10 @@ in that resolution path. No-session --packages-only mode registers the local
 overlay while leaving live kdeglobals byte-identical, so the documented fresh
 theme setup can resolve the selected icon profile. Bash syntax and diff checks
 passed. The custom Plasma launcher icon is independent and remains unchanged.
+
+Vesktop icon step complete: official Papirus Discord artwork is selected via
+the tiny Papirus-Dark-Discord KDE icon overlay. Native incremental review found
+no actionable regressions; repeated isolated package-only installs also passed.
+The correction and its verification are committed locally on the existing
+Papirus appearance branch. Other app icons, session data, launcher logo and
+Hyprland configuration remain unchanged by this step.

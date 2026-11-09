@@ -1,7 +1,7 @@
 # Code review — Feature/KdePapirusIcons
 
 **Review status:** `complete`
-**Reviewed up to commit:** `b9cdff82d50ab79cb2dd3e414d70957fd453d676` `(2026-11-09)`
+**Reviewed up to commit:** `b1e12f203d5d39008474930ade02a8a25399c28f` `(2026-11-09)`
 **Judgment:** `approved`
 
 ## Review pass — 2026-11-09 — full
@@ -39,3 +39,23 @@ Native layer: `codex review --commit b9cdff82d50ab79cb2dd3e414d70957fd453d676`. 
 ### Findings
 
 No new findings. Bash syntax, no-session package-only/dry-run, live theme readback and repeat application checks passed. No runtime mouse changes made.
+
+## Review pass — 2026-11-09 — incremental
+
+**Candidate base:** `4d679b011ac90228caa9eda15264ef6eace4f1ed`
+**Candidate head:** `b1e12f203d5d39008474930ade02a8a25399c28f`
+**Candidate branch:** `Feature/KdePapirusIcons`
+**Candidate scope:** `all`
+**Candidate path-set:** `sha256:761b61e454ce022daa064dce3742913655593298995cb9e0a99885ab78937153` `(7 paths)`
+**Work-order path:** `reviews/Feature-KdePapirusIcons.md`
+**Work-order mode:** `append`
+**Pass judgment:** `approved`
+
+Native layer: `codex review --commit b1e12f203d5d39008474930ade02a8a25399c28f`. Parent synthesis agrees.
+
+### Findings
+
+No new findings. Bash syntax and repeat isolated package-only runs passed.
+Both overlay aliases resolve to Papirus Discord artwork. Parent additionally
+verified real Qt icon-loader pixel equivalence at five app/panel sizes and
+no-session installation leaves live kdeglobals unchanged.
