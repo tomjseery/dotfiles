@@ -191,8 +191,8 @@ dotfiles installation. Its chapter list does not identify a panel replacement;
 exact taskbar dimensions, spacing and widgets remain visually unverified.
 
 User likes selected aspects and explicitly rejects the circular app icons.
-Keep the current app icon set; do not install Tela or adopt rounded/circular
-replacements as part of this reference. Accepted terminal appearance remains
+Icon packs are now explicitly in scope: compare packs with ordinary app shapes
+rather than forced circular containers. User subsequently chose Papirus (option 1). Accepted terminal appearance remains
 unchanged. Panel/clock/font ideas are still research/proposals, not live-change
 authorisation. Source: https://www.youtube.com/watch?v=ZyPSlm8D9ZQ
 
@@ -380,3 +380,51 @@ colour; visually inspected the clean rendered artwork before application.
 Applied the uniquely named plasma-launcher-monochrome.png; Plasma readback
 confirmed its exact path. Only the launcher icon changed. No fullscreen action
 or new selection is required from the user.
+
+## Selected desktop composition — Papirus and centered apps
+
+User chose Papirus from the real upstream icon comparison and requested central
+taskbar icons. The broader requested direction includes a transparent desktop
+clock/date, left-side desktop shortcuts and a calmer bottom panel. Preview at
+`~/.local/state/dotfiles/trials/kde-theme-research/desktop-composition/index.html`
+uses the current Skybound Serenity wallpaper, actual Papirus/Tela/Fluent icon
+samples and an explicitly illustrative HTML layout. Rendered and inspected via
+a separate headless Firefox profile. No icon sample installer was executed.
+
+Current bounded live step: install and apply Papirus-Dark, persist the existing
+centered launcher/task group and retain the right-hand tray/clock. Panel 237
+already reports centered alignment, floating mode and expanding spacers 261/262
+on either side of Kickoff+taskmanager; retain these saved native choices.
+Do not bulk-restore the saved panel file over unrelated live changes. Clock and
+shortcut arrangement remain a next component for selection/testing. Modern
+reClock advertises Plasma 6 support, but exact local compatibility is untested.
+Arch's official papirus-icon-theme package was installed via pkexec. Active local
+slice Feature/KdePapirusIcons starts at icon parent da03734, reusing the same
+checkout and plan. Implementation lane L4; no model switch claimed.
+
+## Deferred defect — Firefox middle-click, both desktops
+
+User reports middle-click no longer closes Firefox tabs, while Chrome still
+works. User explicitly deferred repair ("eventually"). This is a shared mouse/app
+integration task under core/, with both KDE and Hyprland acceptance coverage;
+do not apply a KDE-only workaround or change it during appearance work.
+Diagnosis is not yet established. Check routing/pass-through, browser-native
+settings and event delivery before attributing the cause. Acceptance: MMB closes
+Firefox tabs and opens links in new tabs, intended autoscroll still works, and
+Chrome/terminal mouse behaviour remains intact on both sessions.
+
+MMB scope correction: user explicitly requires every browser, including future
+installations, on both KDE and Hyprland. The shared mouse layer must preserve
+normal MMB delivery generically. Browsers supporting native MMB tab-close and
+link-open should retain those actions without requiring a new per-browser
+workaround. Do not claim support for behaviours a browser itself lacks. Firefox
+and Chrome are known regression cases, not the full scope of the repair.
+
+Papirus step verification: installed official package 20260801-1, applied
+Papirus-Dark twice through the new narrow installer and verified live KConfig
+readback. The previous Colloid theme name is backed up. Existing centered panel
+alignment and two expanding spacers remain saved; no bulk panel restore or
+changes to pinned apps, window controls, wallpaper, terminal or Hyprland styling.
+Preview updated to show the launcher/app group centered with the tray on the
+right. Bash syntax, dry-run and diff whitespace checks passed; shellcheck is
+unavailable. Desktop clock and side shortcuts remain next-step proposals.

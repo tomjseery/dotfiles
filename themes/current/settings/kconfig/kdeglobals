@@ -122,7 +122,7 @@ ForegroundVisited=203, 166, 247
 ColorSchemeHash=1e791a601596b04821e81de9e9f6f2c50005d730
 
 [Icons]
-Theme=Colloid-Dark-OriginalApps
+Theme=Papirus-Dark
 
 [KDE]
 LookAndFeelPackage=Catppuccin-Mocha-Mauve

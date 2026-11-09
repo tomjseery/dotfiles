@@ -51,6 +51,7 @@ open the graphical administrator prompt.
 | `./install/hyprland-packages.sh` | Hyprland desktop dependencies via graphical approval |
 | `./install/hyprland.sh` | Shared Hyprland setup and Blue/Charcoal presets |
 | `./install/kde.sh` | KDE shortcuts, keyboard, personal settings and Firefox integration |
+| `./install/kde-icons.sh` | Saved [KDE icon pack](desktops/kde/appearance/README.md), currently Papirus-Dark |
 | `./install/kde-firefox.sh` | [Firefox default and native KDE buttons](desktops/kde/firefox/README.md) |
 | `./install/kde-wallpapers.sh` | KDE-only [wallpaper picker and shortcuts](desktops/kde/wallpapers/README.md) |
 | `./install/kde.sh --system` | Existing SDDM/Wayland login setup |
