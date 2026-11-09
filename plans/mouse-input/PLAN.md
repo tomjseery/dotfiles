@@ -146,3 +146,38 @@ owner stops writes before launching exactly one fresh dotfiles session.
 - KDE and Hyprland adapters implement the same shared policy; no desktop restart.
 - All mouse-owned source/configuration has one owner under core/mouse; public
   commands remain thin wrappers. Repeat installation converges safely.
+
+## Transfer checkpoint — 2026-11-09
+
+User clarifies tj-agents' larger refactor is WIP; established Python/Rust/etc
+standards are good. Adopt those stable owners without completing or installing
+the WIP refactor. Shell standards are an assessment/proposal, not justification
+for a broad new framework.
+
+Installed terminal launcher failed definitively before launch because configured
+marketplace base-agents now resolves to tj-agents. No terminal successor was
+opened by that attempt; do not retry it or change the normal profile to force it.
+Native fresh task fallback submitted the separate standards owner as task
+01a1c21b-b70e-73a2-b59b-ea59c17cb38a. Submission is not acknowledgement.
+
+Fresh dotfiles successor: inspect this isolated evidence checkout, but start any
+replacement implementation from a clean current base in an appropriate checkout
+rather than preserving the failed abstraction by default. Commit 29a9481 contains
+experimental passive-peer/tick-race repairs and this recovery direction; none
+of that commit's runtime code is deployed. The local canonical review remains
+changes-requested at e0b4af3 with unreviewed repairs, deliberately not approved.
+Preserve it as evidence, not a gate already passed.
+
+Actual live rollback verified with systemctl: midscroll ExecStart is
+/usr/bin/python3 /usr/bin/midscroll; overlay ExecStart is
+/home/tommy/.local/bin/midscroll-pointer-overlay containing the original helper.
+Both are active. The original BLACKLIST is restored, so the original browser
+routing defect may still exist. Do not claim the mouse issue is complete.
+The new Gecko application preference files remain installed; no Firefox sessions
+were restarted. Two settings tabs were opened; no user tabs were closed.
+
+The current owner releases all dotfiles writes after the native fresh task is
+submitted. The fallback task inherits /home/tommy as workspace; verify exact
+worktree attachment before repository edits and do not represent per-command
+working directories as native host retargeting. First acknowledge pickup here,
+then execute Next Steps. No more live mouse changes in this predecessor.
