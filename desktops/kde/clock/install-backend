@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if (( $# != 1 )); then
+    printf 'Expected the compiled clock build directory.\n' >&2
+    exit 2
+fi
+build_dir=$(readlink -f "$1")
+module_dir=/usr/lib/qt6/qml/org/kde/plasma/private/modernreclock
+[[ -f $build_dir/libmodernreclock_backend.so && -f $build_dir/qmldir ]]
+install -d -m 755 "$module_dir"
+for name in libmodernreclock_backend.so qmldir; do
+    temporary=$(mktemp "$module_dir/.dotfiles-clock.XXXXXX")
+    mode=644
+    if [[ $name == *.so ]]; then mode=755; fi
+    install -m "$mode" "$build_dir/$name" "$temporary"
+    # Replace atomically; never truncate a library mapped by a running Plasma.
+    mv -f "$temporary" "$module_dir/$name"
+done

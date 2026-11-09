@@ -29,6 +29,7 @@ lastResolution=2560x1080
 positions={"2560x1080":["8","23","desktop:/chrome-lodlkdfmihgonocnmddehnfgiljnadcf-Default.desktop","7","0","desktop:/youtube.desktop","5","0","desktop:/vesktop.desktop","1","0","desktop:/code.desktop","3","0","desktop:/Restore Sessions.desktop","4","0","desktop:/chromium.desktop","0","0","desktop:/youtube-music.desktop","6","0","desktop:/google-chrome.desktop","2","0","desktop:/audio-switch.desktop","0","1"]}
 sortMode=-1
 
+iconSize=2
 [Containments][236][Wallpaper][luisbocanegra.smart.video.wallpaper.reborn][General]
 AlternativePlaybackRate=1
 AlternativePlaybackRateMode=3

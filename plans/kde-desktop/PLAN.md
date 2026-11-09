@@ -482,3 +482,36 @@ no actionable regressions; repeated isolated package-only installs also passed.
 The correction and its verification are committed locally on the existing
 Papirus appearance branch. Other app icons, session data, launcher logo and
 Hyprland configuration remain unchanged by this step.
+
+## Active step — desktop clock and smaller desktop icons
+
+User approved the preview-style upper-right transparent clock/day/date and
+separately requested smaller desktop icons. Scope: Modern reClock 3.2.0, 24-hour
+large time, day above/date below, normal existing Noto Sans font, no background
+box; reduce native Folder View iconSize from default 3 (64px) to 2 (48px).
+Clock is KDE-only. Keep panel, side-shortcut arrangement, wallpaper, terminal,
+mouse and Hyprland unchanged. Active branch Feature/KdeDesktopClock, based on
+Papirus parent 1f3b862, same retained checkout. Implementation lane L4: specified
+preset and pinned upstream component with native build/API verification.
+
+Modern reClock's release .plasmoid requires a separate native QML plugin despite
+the README saying it is bundled. Built the pinned source against installed Qt
+6.12 and verified its QML ClockModel loads in an isolated offscreen engine.
+Archives stay in cache, with committed URLs/SHA-256 pins. Native module installs
+through pkexec; no upstream broad installer or Plasma restart is run. Native
+Plasma addWidget(name,x,y,width,height) supports initial placement; the old
+widget.geometry setter is a no-op in Plasma 6, so it is intentionally avoided.
+Reapplication finds the owned widget and preserves its position without duplicates.
+
+Clock/icon-size verification: pinned backend built and loaded with installed
+Qt 6.12, then installed through graphical polkit approval; widget package added
+with kpackagetool6. Live Plasma 6.8.2 clock rendered at x=2000,y=112,400×224 on
+2560×1080, with NoBackground and day/time/date. Actual desktop screenshot inspected
+after temporarily minimising visible windows and restoring their exact IDs and
+active window. Removed the upstream time-character decoration to keep plain HH:mm.
+Desktop icons reduced from default 64px to 48px and persisted in the saved profile.
+Five focused tests pass: checksum rejection, foreign-version preflight, owned
+widget idempotence/position, unmanaged-clock refusal, and restore preservation.
+Live restore returned icon size to the original value and removed only our
+clock; two reapplications produced exactly one clock (new ID 264). No clock
+QML/module launch errors appeared in the filtered journal. Native review pending.

@@ -1,0 +1,8 @@
+{
+  "version": "3.2.0",
+  "project": "https://github.com/YoannDev90/KDE-Modern-reClock",
+  "source_url": "https://codeload.github.com/YoannDev90/KDE-Modern-reClock/tar.gz/refs/tags/v3.2.0",
+  "source_sha256": "ec4cb5c71104eae80c3cc44669e6e346ba41c1bab6f4fba396a30790e9e54c9f",
+  "package_url": "https://github.com/YoannDev90/KDE-Modern-reClock/releases/download/v3.2.0/com.github.yoanndev90.modernreclock-3.2.0.plasmoid",
+  "package_sha256": "cd613a5952caa50b08026e442996bcd2e30f4c828edcd0042df583957f85d95c"
+}
