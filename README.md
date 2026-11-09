@@ -110,6 +110,7 @@ styling is applied only by the theme installer.
    ./install/aur.sh theme
    ./install/core.sh --configs-only
    ./install/kde.sh --system
+   ./install/kde-icons.sh --packages-only
    ./install/theme.sh
    ./install/mouse.sh
    ./install/agents.sh

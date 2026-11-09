@@ -428,3 +428,24 @@ changes to pinned apps, window controls, wallpaper, terminal or Hyprland styling
 Preview updated to show the launcher/app group centered with the tray on the
 right. Bash syntax, dry-run and diff whitespace checks passed; shellcheck is
 unavailable. Desktop clock and side shortcuts remain next-step proposals.
+
+## Shared mouse ownership requirement
+
+User wants all mouse functionality generic and separated into one mouse module.
+`core/mouse/` already exists. Inventory found generic config there, KWin cursor
+and pointer routing there, installer logic in core/configs/bin, and browser/app
+mouse manifests and settings in core/app-configs. The deferred repair should
+consolidate mouse-owned source/configuration under core/mouse with a shared
+engine/policy, app integration where genuinely required and separate KDE and
+Hyprland adapters. Keep browser-native MMB actions generic; adapters should
+provide desktop capabilities, not duplicate policy or require browser whitelists
+for ordinary MMB delivery. Preserve thin existing public installer/command entry
+points where needed. Current working behaviour must survive a source move.
+No mouse runtime/configuration refactor has been applied during appearance work;
+repair/reorganisation remains explicitly deferred by the user's "eventually".
+
+Papirus review found a fresh-machine dependency gap. Added --packages-only to
+the narrow icon installer and included it in the documented new-machine setup
+before theme application; it works without a running KDE session. Existing
+normal application remains KDE-only. Syntax/dry-run and no-session package-only
+checks pass; installed icon source and centered panel remain unchanged.

@@ -3,6 +3,8 @@
 `./install/kde-icons.sh` installs the official Arch packages declared in
 `themes/current/official-packages.txt` when missing, then applies the icon theme
 from the existing owner `themes/current/settings/kconfig/kdeglobals`.
+`--packages-only` installs dependencies without needing a running KDE session;
+the documented new-machine setup runs it before applying the saved theme.
 `--dry-run` writes nothing. The current choice is Papirus-Dark. Missing packages
 use pkexec for graphical administrator approval; no root operation is needed
 when they are already installed. KDE's icon-change signal refreshes running apps.
