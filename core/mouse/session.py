@@ -45,6 +45,8 @@ def watch_socket(overlay, target_backend, drawing):
                     with lock:
                         connection.sendall((line + '\n').encode('utf-8'))
 
+                send('router 1')
+
                 def heartbeat():
                     while not stop.is_set():
                         try:

@@ -63,17 +63,79 @@ standards or the completed appearance modules.
   earlier appearance split. Removed that styling write from the behaviour
   installer; appearance continues to have its existing theme owner.
 
+## Current recovery state
+
+The first native-default deployment broke real fallback autoscroll. The user
+confirmed tab/link clicks worked, then reported MMB autoscroll failed everywhere.
+At 20:53 the original packaged daemon ExecStart, previous /etc/midscroll.conf,
+and original user pointer helper/drop-in were restored. Both services are active.
+The new native Gecko application defaults remain installed, but do not replace
+an already-running browser's preferences. Managed Hyprland's one startup line
+was updated earlier; no compositor restart occurred.
+
+Root cause now reproduced: KWin's cursor drawing effect is a passive socket
+subscriber. The new query waited for every connected client, including that
+nonreplying subscriber, so every fallback query timed out. Uncommitted repair
+adds explicit routing-helper registration and excludes passive subscribers.
+A real Unix-socket check using the actual KDE target backend plus a passive
+subscriber returned kitty three times and granted fallback. This isolated check
+never grabbed input or changed the active daemon. 15 unit tests pass.
+
+Incremental native review also found a tick race: clearing the routing policy
+while awaiting a stopping-click decision lets the tick reset the existing toggle,
+turning a stop into a new start. The uncommitted repair pauses tick emission while
+the query is pending, retaining state until the decision. A regression test
+executes a tick inside that pending window.
+
+## Fresh-context direction (user correction)
+
+The user rejects the rushed workaround-driven process and explicitly requests
+injecting tj-agents standards, considering shell standards, updating AGENTS.md
+and restarting in fresh context. This supersedes continuing to deploy this
+candidate. The current monkey-patch implementation is diagnostic evidence, not
+an approved foundation. Preserve the restored live runtime and existing user
+preferences while reassessing the simplest upstream-supported design.
+
+Standards side workstream owns only:
+/home/tommy/projects/tj-agents/core/.worktrees/DesktopIntegrationStandards/plans/desktop-integration-standards/PLAN.md
+A machine:handoff-codex launch has been invoked once for that owner. It audits
+and repairs evidenced generic standards gaps, including whether shell conventions
+need their own stack owner. Do not race its writes or install its unpublished
+changes into the normal profile. The user's original CLAUDE.md symlink preference
+remains authoritative.
+
 ## Next Steps
 
-1. Confirm autoscroll in the user's already-open Firefox after enabling its
-   checkbox; keep native tab/link clicks working.
-2. Full native review found a swallowed-click edge after active fallback; fixed
-   with fresh queries on stopping presses and two regression tests. Run incremental
-   review of the fix and deploy the final daemon.
-3. Record final verification and tested limits; no publication is authorised.
+1. Acknowledge fresh ownership in this plan. Read repository/global instructions
+   and inspect the actual installed packages, services and profiles read-only.
+   Verify that packaged daemon + original helper/config remain active. Do not
+   redeploy this branch's experimental mouse implementation.
+2. Adopt tj-agents standards for this project using its supported capability
+   lock/catalog and repository configuration workflow. Preview first, preserve
+   unrelated settings, verify loading/enforcement separately from generated files.
+   Read the standards side-workstream plan for its current evidence and source
+   ownership; coordinate through artifacts, not overlapping edits. Existing
+   package instructions alone did not prevent this mistake; do not claim
+   injection fixes the architecture by itself.
+3. Update the appropriate dotfiles AGENTS.md with local ownership and concrete
+   test/install boundaries; reuse generic rules from their standards owner.
+   Evaluate shell/Bash coverage with the standards workstream rather than
+   inventing duplicate prose. Preserve sibling CLAUDE.md symlinks.
+4. Reassess the mouse design from first principles: prefer supported upstream
+   settings/APIs or a small upstream contribution over monkey-patching packaged
+   private internals. Compare alternatives and explain the tradeoff plainly to
+   Tommy before more live changes. Preserve native browser MMB actions and
+   Windows-style autoscroll across KDE/Hyprland. Avoid app-name routing lists.
+5. Implement only after design/verification justify the approach, using isolated
+   production-shaped tests including passive drawing clients, actual socket IPC,
+   ticker concurrency and missing helpers. Verify native autoscroll, fallback,
+   tab-close and link-open together before claiming success. Keep rollback ready.
+   Physical Hyprland input remains unverified. No publication of dotfiles is
+   authorised; standards source repair has its separately recorded authority.
 
-Review phase: L4, specified bounded correctness/security review. Host model
-control is unavailable; no model switch is claimed.
+Handoff lane L3: bounded uncertain architecture/standards adoption investigation.
+The successor must re-route implementation and review when reached. The current
+owner stops writes before launching exactly one fresh dotfiles session.
 
 ## Acceptance
 

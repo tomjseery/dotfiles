@@ -20,6 +20,7 @@ def load_engine():
 def configure(engine, config):
     policy = NativePolicy(config)
     original_filter, original_notifier, original_pump = engine.FocusFilter, engine.Notifier, engine.pump
+    original_tick = engine.tick
 
     class FocusFilter(original_filter):
         router = None
@@ -35,6 +36,9 @@ def configure(engine, config):
         async def readline(self):
             while True:
                 line = await self.reader.readline()
+                if line == b'router 1\n':
+                    self.router.routing_writers.add(self.writer)
+                    continue
                 if line.startswith(b'route '):
                     parts = line.decode('utf-8', 'replace').strip().split(' ', 2)
                     if len(parts) == 3:
@@ -49,11 +53,15 @@ def configure(engine, config):
             super().__init__(focus)
             focus.router = self
             self.pending = None
+            self.routing_writers = set()
             self.lock = asyncio.Lock()
 
         async def _client(self, reader, writer):
             # The upstream method retains peer-UID, seat, client and line limits.
-            return await super()._client(Reader(reader, self, writer), writer)
+            try:
+                return await super()._client(Reader(reader, self, writer), writer)
+            finally:
+                self.routing_writers.discard(writer)
 
         def response(self, writer, token, target):
             pending = self.pending
@@ -65,7 +73,8 @@ def configure(engine, config):
         async def query(self):
             async with self.lock:
                 policy.reset()
-                peers = {w for w, uid in self.writers.items() if engine._uid_is_active(uid)}
+                peers = {w for w, uid in self.writers.items()
+                         if w in self.routing_writers and engine._uid_is_active(uid)}
                 if not peers:
                     return
                 pending = {'token': secrets.token_hex(8), 'writers': peers,
@@ -112,7 +121,15 @@ def configure(engine, config):
         return await original_pump(path, RoutedDevice(device, path, states, focus),
                                    states, tasks, focus, paths)
 
+    def tick(state, dt, focus):
+        # Pause emission while the decision is pending, retaining the toggle
+        # so a stopping click cannot accidentally become a starting click.
+        if focus.router and focus.router.pending is not None:
+            return
+        original_tick(state, dt, focus)
+
     engine.FocusFilter, engine.Notifier, engine.pump = FocusFilter, Notifier, pump
+    engine.tick = tick
     return policy
 
 

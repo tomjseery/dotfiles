@@ -111,6 +111,7 @@ class EventTests(unittest.IsolatedAsyncioTestCase):
                     asyncio.get_running_loop().call_soon(router.response, self, token_override or token, target)
         writer = Writer()
         router.writers[writer] = 1000
+        router.routing_writers.add(writer)
         return writer
 
     async def test_missing_slow_and_stale_helpers_never_grant_fallback(self):
@@ -127,6 +128,27 @@ class EventTests(unittest.IsolatedAsyncioTestCase):
         self.writer(router, 'future-browser')
         await router.query()
         self.assertTrue(policy.blocked(router.writers))
+
+    async def test_passive_cursor_viewer_is_not_a_routing_helper(self):
+        _, policy, _, router = self.setup_engine()
+        viewer = self.writer(router)
+        router.routing_writers.remove(viewer)
+        self.writer(router, 'kitty')
+        await router.query()
+        self.assertFalse(policy.blocked(router.writers))
+
+    async def test_query_pauses_ticks_without_losing_active_toggle(self):
+        engine, policy, focus, router = self.setup_engine()
+        state = engine.State(SimpleNamespace())
+        state.begin_toggle()
+        self.writer(router, 'kitty')
+        pending = asyncio.create_task(router.query())
+        await asyncio.sleep(0)
+        self.assertIsNotNone(router.pending)
+        engine.tick(state, .01, focus)
+        self.assertTrue(state.toggled)
+        await pending
+        self.assertFalse(policy.blocked(router.writers))
 
     async def pump_click(self, target, prior_fallback=False, start_scrolling=False):
         engine, policy, focus, router = self.setup_engine()
