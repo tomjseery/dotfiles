@@ -202,27 +202,11 @@ packages in their own `core/app-configs/<name>/aur-packages` manifest.
 
 ## Mouse and middle-click autoscroll
 
-The installer in step 6 routes middle clicks by the application under the
-pointer. Chrome and other supported Chromium/Electron apps keep their native
-autoscroll and link-click behavior. Thunderbird, terminals, and other apps use
-midscroll, with a directional cursor supplied by KWin on Plasma Wayland.
-
-Application integrations live in `core/app-configs/`. When adding a native-capable
-app, declare its window class in that module's `midscroll-pass-through` file;
-midscroll uses window classes, while `middleclick-autoscroll` discovers desktop
-apps by a different identifier. Apps without a declaration use the fallback.
-
-`install-mouse-config` is safe to rerun. It also removes conflicting old
-middle-button mappings, and installs a pacman hook to rebuild the KWin cursor
-effect after KWin updates. Effect updates take effect at the next Plasma login;
-the installer never unloads the effect from a running session. Restart affected
-applications after applying their native-autoscroll settings.
-
-If the cursor effect misbehaves, run
-`core/mouse/kwin-scroll-cursor/install --disable` and log out and back in. Scrolling
-will continue with midscroll's fallback indicator. After repair, re-enable
-`midscrollcursorEnabled` in `core/settings/kconfig/kwinrc`, reapply core config
-and log in again.
+`./install/mouse.sh` installs the shared [mouse module](core/mouse/README.md)
+for KDE and Hyprland. Middle-click passes through to every application by
+default, including newly installed browsers. Explicit fallback apps keep
+midscroll's click-to-toggle scrolling. The module also owns native-engine
+autoscroll settings and the optional KWin cursor effect.
 
 ## Things deliberately kept out of this repo
 

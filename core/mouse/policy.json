@@ -1,0 +1,9 @@
+{
+  "default": "native",
+  "fallback_apps": [
+    "kitty", "konsole", "org.kde.konsole", "alacritty", "foot",
+    "wezterm", "org.wezfurlong.wezterm", "thunderbird", "org.mozilla.thunderbird"
+  ],
+  "query_timeout_seconds": 0.25,
+  "heartbeat_timeout_seconds": 1.5
+}

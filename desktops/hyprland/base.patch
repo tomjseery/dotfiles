@@ -85,7 +85,7 @@
 -    -- Cursor
 -    hl.exec_cmd("hyprctl setcursor Bibata-Modern-Classic 24")
 +hl.on("hyprland.start", function()
-+    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
++    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE && if systemctl --user is-enabled --quiet midscroll-overlay.service; then systemctl --user restart midscroll-overlay.service; fi")
 +    hl.exec_cmd("$HOME/.local/bin/end4-pc-trial")
 +    hl.exec_cmd("hypridle --config $HOME/.local/share/dotfiles/end4-pc-trial/config/hypr/hypridle.conf")
 +    hl.exec_cmd("wl-paste --type text --watch cliphist store")

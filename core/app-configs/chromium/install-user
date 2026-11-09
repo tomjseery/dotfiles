@@ -2,7 +2,7 @@
 set -euo pipefail
 
 integration_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-source_config="$integration_dir/middle-click-autoscroll.conf"
+source_config="$integration_dir/../../mouse/apps/chromium/middle-click-autoscroll.conf"
 config_home=${XDG_CONFIG_HOME:-"$HOME/.config"}
 target_config="$config_home/middleclick-autoscroll/config"
 
