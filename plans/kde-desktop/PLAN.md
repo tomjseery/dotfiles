@@ -235,3 +235,19 @@ User requested explicit preservation of the existing wallpaper: copied both
 England animated WebM and still PNG, their original-plugin snapshot and video
 settings to `~/Pictures/Wallpapers/backups/england-before-switcher-2026-11-09/`.
 Both copied assets match originals by SHA-256; originals remain untouched.
+
+## Completion — wallpaper switcher
+
+The authorised switcher step is complete, installed, and the picker was opened
+through its real KGlobalAccel action. Native full review found KDE-1; fixed in
+`c187f5b`, followed by a clean native incremental review and parent synthesis.
+Canonical review: `reviews/Feature-KdeWallpaperSwitcher.md`. Nine focused tests
+passed, including the first-use double-click restore regression. Both original
+artwork backup checksums passed. The original wallpaper was restored after live
+cycling tests; no further wallpaper change was made by the agent afterwards.
+The picker is ready for Tommy's selection. Firefox and panel ideas remain
+deferred. Commits remain local on the isolated dependent branch; no push or
+merge was performed. The installed wrapper points into this checkout, so keep
+it until the component is integrated and the installer rerun from its final
+checkout. Plugin review helpers were available and used despite the absence of
+a repository-local engineering runtime.
