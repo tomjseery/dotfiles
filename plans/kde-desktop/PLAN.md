@@ -337,3 +337,13 @@ confirmed restoration. The prior “completion” claim is withdrawn; matching t
 actual supplied artwork remains open. The mistake was an unverified visual
 identification, not a request for a different launcher. Compare rendered artwork
 against the screenshot before proposing another live application.
+
+## Correction — use the supplied icon image directly
+
+User reiterated that they want the exact screenshot icon, not a guessed theme
+substitute. Copied the supplied 23×20 PNG without modification into the existing
+theme Stow package at `.local/share/icons/custom/plasma-launcher-reference.png`.
+The source and installed asset match the supplied file byte for byte. Applied
+that unique PNG to Kickoff widget 238 and saved the same icon path in the panel
+source. Plasma readback confirms the exact PNG path. Original anime asset remains
+untouched. No fullscreen or taskbar-visibility action is needed from the user.
