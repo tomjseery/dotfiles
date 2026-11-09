@@ -311,3 +311,22 @@ Feature/KdeFirefoxIntegration, based on wallpaper parent 9641ab5; both remain
 local. Installed source paths use the retained checkout at
 `/home/tommy/projects/dotfiles.worktrees/Feature-KdeWallpaperSwitcher`.
 Start-menu icon and cleaner panel remain unselected future work.
+
+## Completion — monochrome Plasma start-menu icon
+
+User selected the dots-and-arrow Plasma icon from their screenshot and said
+“yep do that”. Applied only Kickoff widget 238's icon on bottom panel 237.
+Uses `file:///usr/share/icons/breeze-dark/places/32/start-here-kde.svg` so the
+installed Colloid theme cannot substitute its coloured logo. This is a native
+Breeze SVG supplied by Plasma, not a new custom raster icon or menu replacement.
+Saved the same single-key change in the established theme panel configuration;
+previous anime icon asset remains untouched. Previous panel settings backed up
+outside Git in research `launcher-before-plasma-icon.json`.
+
+Lane L5: small specified configuration edit with live readback. Plasma scripting
+API confirmed the icon; parsed before/after panel configurations were identical
+except that one icon key. No panel geometry, widgets, wallpaper, terminal or
+Hyprland settings changed. No new tests needed for this reversible icon edit.
+Active local slice: Feature/KdeLauncherIcon, based on Firefox completion c367178,
+reusing the retained checkout. No publication or merge. Cleaner taskbar remains
+a deferred separate choice.

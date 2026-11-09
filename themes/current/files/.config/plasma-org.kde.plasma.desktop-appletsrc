@@ -72,7 +72,7 @@ popupWidth=663
 
 [Containments][237][Applets][238][Configuration][General]
 favoritesPortedToKAstats=true
-icon=file:///home/tommy/.local/share/icons/custom/anime-girl-launcher-v2.png
+icon=file:///usr/share/icons/breeze-dark/places/32/start-here-kde.svg
 
 [Containments][237][Applets][239]
 immutability=1
