@@ -312,7 +312,7 @@ local. Installed source paths use the retained checkout at
 `/home/tommy/projects/dotfiles.worktrees/Feature-KdeWallpaperSwitcher`.
 Start-menu icon and cleaner panel remain unselected future work.
 
-## Completion — monochrome Plasma start-menu icon
+## Rejected application — start-menu icon
 
 User selected the dots-and-arrow Plasma icon from their screenshot and said
 “yep do that”. Applied only Kickoff widget 238's icon on bottom panel 237.
@@ -330,3 +330,10 @@ Hyprland settings changed. No new tests needed for this reversible icon edit.
 Active local slice: Feature/KdeLauncherIcon, based on Firefox completion c367178,
 reusing the retained checkout. No publication or merge. Cleaner taskbar remains
 a deferred separate choice.
+
+User rejected the applied icon as different from their screenshot. Restored the
+previous anime launcher icon live and in the saved panel source. Readback
+confirmed restoration. The prior “completion” claim is withdrawn; matching the
+actual supplied artwork remains open. The mistake was an unverified visual
+identification, not a request for a different launcher. Compare rendered artwork
+against the screenshot before proposing another live application.
