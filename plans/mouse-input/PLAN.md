@@ -54,7 +54,7 @@ standards or the completed appearance modules.
   tab, middle-tab closes it, and middle-page opens the native autoscroll popup.
   The open user browser needs its Use autoscrolling checkbox enabled or a
   restart to load defaults; user confirmation is pending. No tabs were closed.
-- 11 mouse regression tests, 6 Hyprland composition tests and 3 installer tests
+- 13 mouse regression tests, 6 Hyprland composition tests and 3 installer tests
   pass. Bash syntax and diff whitespace pass. ShellCheck is unavailable.
 - Hyprland startup patch now imports the instance signature and restarts the
   shared helper. The installed managed startup line was updated narrowly with
@@ -67,7 +67,9 @@ standards or the completed appearance modules.
 
 1. Confirm autoscroll in the user's already-open Firefox after enabling its
    checkbox; keep native tab/link clicks working.
-2. Commit the passing candidate, run native review and fix any findings.
+2. Full native review found a swallowed-click edge after active fallback; fixed
+   with fresh queries on stopping presses and two regression tests. Run incremental
+   review of the fix and deploy the final daemon.
 3. Record final verification and tested limits; no publication is authorised.
 
 Review phase: L4, specified bounded correctness/security review. Host model

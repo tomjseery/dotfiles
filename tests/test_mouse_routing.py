@@ -128,7 +128,7 @@ class EventTests(unittest.IsolatedAsyncioTestCase):
         await router.query()
         self.assertTrue(policy.blocked(router.writers))
 
-    async def pump_click(self, target, prior_fallback=False):
+    async def pump_click(self, target, prior_fallback=False, start_scrolling=False):
         engine, policy, focus, router = self.setup_engine()
         writer = self.writer(router, target)
         if prior_fallback:
@@ -144,6 +144,8 @@ class EventTests(unittest.IsolatedAsyncioTestCase):
             def grab(self): pass
             def close(self): pass
             async def async_read_loop(self):
+                if start_scrolling:
+                    states['test'].begin_toggle()
                 for value in [1, 0]:
                     yield SimpleNamespace(type=engine.e.EV_KEY, code=middle, value=value)
                 self.scrolling = states['test'].scrolling
@@ -166,6 +168,16 @@ class EventTests(unittest.IsolatedAsyncioTestCase):
     async def test_no_response_passes_clicks_instead_of_stealing_them(self):
         events, scrolling, e = await self.pump_click(None)
         self.assertEqual(events, [(e.EV_KEY, e.BTN_MIDDLE, 1), (e.EV_KEY, e.BTN_MIDDLE, 0)])
+        self.assertFalse(scrolling)
+
+    async def test_browser_click_after_active_fallback_is_not_a_swallowed_stop(self):
+        events, scrolling, e = await self.pump_click('future-browser', prior_fallback=True, start_scrolling=True)
+        self.assertEqual(events, [(e.EV_KEY, e.BTN_MIDDLE, 1), (e.EV_KEY, e.BTN_MIDDLE, 0)])
+        self.assertFalse(scrolling)
+
+    async def test_second_click_in_fallback_app_still_stops_scrolling(self):
+        events, scrolling, _ = await self.pump_click('kitty', start_scrolling=True)
+        self.assertEqual(events, [])
         self.assertFalse(scrolling)
 
 

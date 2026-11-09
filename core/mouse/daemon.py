@@ -101,9 +101,11 @@ def configure(engine, config):
             async for event in self.device.async_read_loop():
                 state = self.states.get(self.path)
                 if (event.type == engine.e.EV_KEY and event.code == engine.e.BTN_MIDDLE
-                        and event.value == 1 and state and not state.scrolling):
+                        and event.value == 1 and state):
                     if self.focus.router:
                         await self.focus.router.query()
+                    if state.scrolling and self.focus.blocked:
+                        state.reset()
                 yield event
 
     async def pump(path, device, states, tasks, focus, paths):
