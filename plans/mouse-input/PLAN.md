@@ -110,8 +110,8 @@ remains authoritative.
    and inspect the actual installed packages, services and profiles read-only.
    Verify that packaged daemon + original helper/config remain active. Do not
    redeploy this branch's experimental mouse implementation.
-2. Adopt tj-agents standards for this project using its supported capability
-   lock/catalog and repository configuration workflow. Preview first, preserve
+2. Adopt tj-agents standards for this project using its supported repository plugin-selection
+   and settings-generation workflow. Preview first, preserve
    unrelated settings, verify loading/enforcement separately from generated files.
    Read the standards side-workstream plan for its current evidence and source
    ownership; coordinate through artifacts, not overlapping edits. Existing
@@ -181,3 +181,81 @@ submitted. The fallback task inherits /home/tommy as workspace; verify exact
 worktree attachment before repository edits and do not represent per-command
 working directories as native host retargeting. First acknowledge pickup here,
 then execute Next Steps. No more live mouse changes in this predecessor.
+
+## Completed standards read-through — 2026-11-09
+
+This audit precedes the corrected fresh-context release. The two native tasks
+were paused after the user clarified sequence; both confirmed no repository,
+profile, runtime or implementation writes. Do not create additional successors.
+
+Read in full: current base solution-assessment/project-setup/task-routing;
+Python style, imports, modules, errors, libraries, structure, build and testing;
+Agent plugin-selection/adoption; current CLI navigation and Agent handoff;
+Engineering bugfix and relevant review/recording guidance; core code conventions
+and dotfiles root/core/install/desktop scope instructions. Language standards
+were read from the existing tj-agents Python package, rather than inventing them.
+Rust was an example from Tommy, not a restriction to two languages; select
+standards by code actually changed. Current repair authors Python and Bash,
+with an existing C++ KWin component and desktop Lua/QML integration.
+
+Findings:
+
+- Existing public-API/dependency rules already conflict with loading an installed
+  executable and rebinding its internal classes/functions. Existing error rules
+  conflict with silent broad fallback handlers. Existing typing/style/testing
+  rules were also not followed. This is an application/enforcement failure,
+  not evidence that those language standards are bad.
+- General design/verification must distinguish native input routing, app-native
+  autoscroll and fallback scrolling. Unit fakes and fresh browser profiles did
+  not reproduce the actual subscribers, tick scheduling, active session/profile
+  or installed desktop. A deployment claim must cover the preserved behaviours
+  together and name unverified environments. This belongs in shared engineering
+  integration guidance, independent of Bash or this particular mouse defect.
+- No shell/Bash plugin appears in the current tj-agents marketplace catalog or
+  organisation repository list (checked read-only via GitHub API). A reusable
+  shell standard is a real coverage proposal, not a mouse-specific README rule.
+  Scope it to Bash/POSIX selection, quoting and argument arrays, exit-status and
+  pipeline handling, traps/cleanup, explicit privileges, dependency checks,
+  idempotent configuration edits, nonmutating dry-run, conflict preservation,
+  recovery after partial failure and process/service lifecycle boundaries.
+- Proposed check tooling: ShellCheck for static defects, shfmt for formatting,
+  and Bats where shell behaviour needs tests. Test actual observable installer
+  behaviour in disposable roots (repeat install, dry-run, failure midway,
+  unrelated settings preserved); lint alone cannot validate architecture.
+  Primary references: https://github.com/koalaman/shellcheck,
+  https://github.com/mvdan/sh, https://github.com/bats-core/bats-core.
+- Put general shell conventions in their proper stack owner; do not crowd core
+  with OS-specific rules or create a repository without a justified proposal.
+  Dotfiles AGENTS should point to injected standards and add only local source
+  ownership, KDE/Hyprland scope and concrete installation/verification boundaries.
+
+Adoption/tooling state:
+
+Current Agent documents `.agents/plugins.json` + `agent:plugins` as the supported
+selection route; it differs from the older capability-lock bootstrap initially
+loaded in this session. Preview was attempted with the packaged adoption tool
+and `--stack python --mode preview`; it failed before writes because `tj_hook`
+is not on PATH. This is an installation prerequisite, not permission to patch
+sys.path or source-load another checkout. Resolve via the package's supported
+installation/dependency path, preserving the WIP refactor and normal profile.
+Do not claim standards are injected or enforced until write/check and actual
+host loading are verified.
+
+The current CLI navigation standard explicitly allows authorised work with
+explicit operation directories when native retargeting is unavailable, while
+requiring honesty about the host association. The older base:cd read earlier
+required handoff/manual /cd. Do not recursively launch more /home-attached tasks
+to work around this version mismatch. Use the source-owner-supported current
+contract, and verify selection/loading rather than presenting cached files as
+injected project configuration.
+
+## Corrected fresh-context next action
+
+The user asked to read broadly, assess gaps including shell, THEN move context.
+The read-through is complete and recorded above; do not narrow the request to
+Python/Rust. Resume only the existing dotfiles successor task
+01a1c21c-2195-73c1-a99e-c0037c1000de after explicit release. Its first action is
+standards adoption/prerequisite verification and a concrete standards-gap plan,
+not mouse implementation or live changes. It may coordinate the existing paused
+standards task for bounded source work after selecting the proper owner and
+concrete proposal. Avoid two writers. Existing WIP refactor remains out of scope.
