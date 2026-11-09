@@ -449,3 +449,10 @@ the narrow icon installer and included it in the documented new-machine setup
 before theme application; it works without a running KDE session. Existing
 normal application remains KDE-only. Syntax/dry-run and no-session package-only
 checks pass; installed icon source and centered panel remain unchanged.
+
+Papirus step completion: native full review's dependency finding fixed and the
+incremental native review is clean. Canonical artifact:
+`reviews/Feature-KdePapirusIcons.md`. Live default browser remains Firefox and
+live icon theme is Papirus-Dark. No mouse behaviour was modified. The shared
+mouse reorganisation/repair requirements above are recorded for the deferred
+work, not implemented or verified cross-desktop yet.
