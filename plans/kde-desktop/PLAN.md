@@ -7,25 +7,27 @@ Repository: `/home/tommy/projects/dotfiles`.
 Research assets and prior backups remain outside Git at
 `/home/tommy/.local/state/dotfiles/trials/kde-theme-research/`.
 
-The user's latest “yep” authorises installing the bounded KDE wallpaper
-switcher: a thumbnail picker for the five selected images and next/previous
-shortcuts. That slice retained panel, window controls, terminal, browser and Hyprland settings.
-Firefox is now separately authorised by the user’s selection and accepted native-titlebar preview. The panel reference remains deferred.
+Authorised and completed in this goal: the five-image ultrawide wallpaper
+switcher with original-art backup, accepted clean Kitty setup, Konsole removal,
+Firefox default/native KDE controls, clean transparent Plasma launcher icon,
+Papirus appearance with purple Discord/Vesktop override, and now the transparent
+upper-right desktop clock plus 48px desktop icons. Detailed decisions and
+verification are retained in the sections below.
 
 Execution checkout: `/home/tommy/projects/dotfiles.worktrees/Feature-KdeWallpaperSwitcher`.
-Previous slice: `Feature/KdeWallpaperSwitcher`, dependent on parent
-`Refactor/AgentKeepAwake` at `48d643cba407e2c36cb75c4a805ea8fd3dc38c98`:
-the parent owns the accepted terminal configuration, repository layout and plan.
-Isolation preserves unrelated live-linked KDE edits in the parent checkout.
-No publication is authorised. Runtime/large artwork stay outside Git.
-Current phase: specified implementation and validation, lane L4. Repository engineering runtime and native session-directory retargeting are unavailable; operations use
-absolute checkout paths in this session. No model switch is claimed.
+Active branch: `Feature/KdeDesktopClock`, based on Papirus parent `1f3b862`.
+Earlier local slices are preserved as recorded below; no publication or merge
+is authorised by this task. Runtime state, native builds and large artwork stay
+outside Git. Preserve unrelated live-linked configuration changes and other
+active worktrees. Current clock implementation/review phase (lane L4) is complete.
+No model switch is claimed. Side-shortcut cleanup and a slimmer panel remain
+separate proposed next steps; mouse repair/reorganisation remains deferred.
 
 ## Context
 
 Arch Linux, KDE Plasma 6.8.2, Wayland, 2560 × 1080 ultrawide at scale 1.
 Installed plasma-desktop/workspace/KWin match the Arch repository versions
-checked on 2026-11-09. This does not establish switcher compatibility.
+checked on 2026-11-09. The switcher and clock have since been tested live on this version.
 
 The current direction is a user-chosen anime wallpaper collection with a picker
 and next/previous actions, a stable readable desktop and restrained optional
@@ -33,29 +35,28 @@ matching accents. There is no purple requirement and no dominant fixed theme.
 Retain the bottom taskbar, familiar window controls and the accepted Kitty
 appearance. Tommy selects artwork before any generated side extensions.
 
-Firefox should become the default browser. Its window controls should match
-the KDE decoration used by Kitty and other applications, with one authoritative
-system style and supported application integration rather than copied button
-icons or a collection of CSS overrides. User's screenshot shows differing
-Firefox tab-strip controls, but the actual native-decoration result remains
-to be tested.
+Firefox is the default browser and its KDE-only native-titlebar integration
+was visually accepted. The existing Klassy style/order remains the decoration
+owner. The terminal remains on its accepted opaque clean configuration.
 
 Global `/home/tommy/AGENTS.md` and repository `AGENTS.md` apply. Root operations
-use pkexec; no root operations are part of this planning update. Preserve
-CLAUDE.md symlinks, unrelated changes, running sessions and browser data.
+use pkexec. Preserve CLAUDE.md symlinks, unrelated work, running sessions and
+browser data. No forced session restart was used for the clock.
 
 ## Next Steps
 
-Work in baby steps, one small reviewed change at a time. The video-inspired
-panel refresh below is a deferred idea, not current implementation scope.
+Work in baby steps. The clock and smaller desktop icons are complete.
 
-1. Wallpaper switcher complete; preserve its installed files, original backup and collection.
-2. Firefox default and native KDE launcher are now authorised, implemented and installed;
-   complete review and record the normal-browser restart requirement.
-3. Existing running Firefox processes keep their old environment. Close all normal
-   browser windows and relaunch through its desktop entry when ready; no forced
-   process termination or live profile edits are authorised/required.
-4. Start-menu icon and cleaner panel remain deferred until selected.
+1. Preserve the accepted wallpaper collection, original wallpaper backup,
+   terminal, Firefox, launcher logo and icon choices.
+2. Next proposed appearance step: decide which desktop shortcuts to retain and
+   their left-side arrangement, then review a slimmer bottom panel. Do not
+   remove shortcuts or pinned apps without the user's selection.
+3. The all-browser middle-click repair and shared core/mouse reorganisation
+   remain deferred; future acceptance must cover KDE and Hyprland.
+4. Current code and review are committed locally. The installed icon/wrapper
+   sources still use this retained checkout; do not remove it before integrating
+   the slices and reapplying installers from the final checkout.
 
 ## Pickup
 
@@ -515,3 +516,17 @@ widget idempotence/position, unmanaged-clock refusal, and restore preservation.
 Live restore returned icon size to the original value and removed only our
 clock; two reapplications produced exactly one clock (new ID 264). No clock
 QML/module launch errors appeared in the filtered journal. Native review pending.
+
+## Completion — desktop clock and smaller icons
+
+Clock is live and verified in the upper-right with a transparent background,
+plain 24-hour HH:mm, day above and date below. Actual final desktop screenshot
+visually inspected: `~/.local/state/dotfiles/trials/kde-theme-research/desktop-clock-applied.png`.
+Desktop icons are 48px. All temporarily minimised windows were restored after
+capturing the actual desktop. No panel, shortcut files, wallpaper, terminal,
+mouse or Hyprland settings were changed by this step.
+Native review is clean; canonical artifact `reviews/Feature-KdeDesktopClock.md`.
+The five new clock tests and three existing installation tests passed; native
+review additionally ran all 18 focused KDE tests. Shell syntax passed; optional
+shellcheck is not installed. Source/preset, pinned component installer and
+restore mode are committed locally. This authorised step is complete.
