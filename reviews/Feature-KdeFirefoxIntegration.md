@@ -1,8 +1,8 @@
 # Code review — Feature/KdeFirefoxIntegration
 
 **Review status:** `complete`
-**Reviewed up to commit:** `33b44b655f5a435d69bfbe852b690b5d52947727` `(2026-11-09)`
-**Judgment:** `changes-requested`
+**Reviewed up to commit:** `80d534b7e6c572ba7bb639cf528b68176ebd5141` `(2026-11-09)`
+**Judgment:** `approved`
 
 ## Review pass — 2026-11-09 — full
 
@@ -30,3 +30,20 @@ Native layer: codex review against frozen wallpaper-parent base.
   If Firefox has been uninstalled, or an upgrade changes its Exec commands, `--restore` fails here before reaching the restoration branch. This prevents recovery of the saved browser defaults and removal of the generated launcher precisely when the integration may no longer work. Read and validate the upstream desktop entry only when installing, not when restoring.
   Fix: avoid reading the upstream entry in restore mode. Test restoration with an unavailable upstream desktop entry.
 
+
+## Review pass — 2026-11-09 — incremental
+
+**Candidate base:** `33b44b655f5a435d69bfbe852b690b5d52947727`
+**Candidate head:** `80d534b7e6c572ba7bb639cf528b68176ebd5141`
+**Candidate branch:** `Feature/KdeFirefoxIntegration`
+**Candidate scope:** `all`
+**Candidate path-set:** `sha256:bae00d9bc823767b541be9ac536d34aa2c1f3f0673934bdb6188b624fa52d614` `(5 paths)`
+**Candidate bundle:** `/tmp/review/hjYx6crlC32tBMHO3S34jk/_1EANWbeCuB0pHeqAOHI_B/Fi53PUwoJ3ZPfLUXyh1HOv`
+**Candidate bundle identity:** `sha256:ee312873509c492c0f4e0613b4ddd2087fe8e292eb9299de8783f0803970a380`
+**Work-order path:** `reviews/Feature-KdeFirefoxIntegration.md`
+**Work-order mode:** `append`
+**Pass judgment:** `approved`
+
+### Findings
+
+No new findings. Native incremental review confirmed both recovery fixes and four passing Firefox tests. Parent synthesis verified original finding dispositions and the narrowly scoped fix.

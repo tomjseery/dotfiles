@@ -286,4 +286,28 @@ No browser process was stopped; the user's accepted preview remains separate.
 Native review found two recovery defects: full KDE entry-point ordering backed
 up defaults after the merge, and restore read the upstream Firefox desktop entry.
 Both fixed with focused regression coverage. Four component tests and the
-existing three installer tests pass. Incremental review pending.
+existing three installer tests pass. Incremental native review completed without new findings; parent synthesis agrees.
+
+## Completion — Firefox configuration
+
+Firefox is the verified default browser. HTTP, HTTPS, HTML and XHTML resolve to
+firefox.desktop; KDE BrowserApplication and xdg-settings agree. The default
+handler opened the local preview page successfully. The accepted native-titlebar
+launcher and permanent settings are installed and committed. Live Klassy styling
+was byte-compared with its existing saved dotfiles source and matches.
+Four Firefox component tests, three existing installer tests, Bash syntax and
+desktop-file validation pass. Shellcheck is unavailable. Review FF-1/FF-2 fixed
+and the incremental review is clean; see
+`reviews/Feature-KdeFirefoxIntegration.md`.
+
+Remaining runtime transition: the user's already-running normal Firefox process
+retains its previous environment. Close all regular Firefox windows and reopen
+from its start-menu/taskbar entry when convenient to inherit native buttons.
+No forced termination, active-profile edit or browser-data migration was made.
+The separate preview already demonstrated the user-approved result.
+
+No remote publication or merge was performed. Active branch is
+Feature/KdeFirefoxIntegration, based on wallpaper parent 9641ab5; both remain
+local. Installed source paths use the retained checkout at
+`/home/tommy/projects/dotfiles.worktrees/Feature-KdeWallpaperSwitcher`.
+Start-menu icon and cleaner panel remain unselected future work.
