@@ -180,6 +180,22 @@ panel details have not been visually verified here. User explicitly deferred
 this investigation and asked for baby steps. Do not change the panel now;
 revisit this reference only when that small work item is selected.
 
+### Verified video description and selected exclusions
+
+Video description retrieved from YouTube's indexed result on 2026-11-09.
+The tutorial covers Catppuccin (0:23), Tela icon theme (2:58), Catppuccin
+wallpapers (5:25), Modern Clock widget (5:59), Inter desktop font (6:55),
+JetBrains Mono Nerd Font for the terminal (7:45), and Fastfetch presets (8:50).
+It describes a manual KDE customization walkthrough, not a named all-in-one
+dotfiles installation. Its chapter list does not identify a panel replacement;
+exact taskbar dimensions, spacing and widgets remain visually unverified.
+
+User likes selected aspects and explicitly rejects the circular app icons.
+Keep the current app icon set; do not install Tela or adopt rounded/circular
+replacements as part of this reference. Accepted terminal appearance remains
+unchanged. Panel/clock/font ideas are still research/proposals, not live-change
+authorisation. Source: https://www.youtube.com/watch?v=ZyPSlm8D9ZQ
+
 ## Selected collection — 2026-11-09
 
 Tommy explicitly selected the following five Alpha Coders images and asked to
