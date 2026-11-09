@@ -50,7 +50,8 @@ open the graphical administrator prompt.
 | `./install/system.sh` | Core official packages, services and Chrome system policy |
 | `./install/hyprland-packages.sh` | Hyprland desktop dependencies via graphical approval |
 | `./install/hyprland.sh` | Shared Hyprland setup and Blue/Charcoal presets |
-| `./install/kde.sh` | KDE shortcuts, keyboard and personal KConfig settings |
+| `./install/kde.sh` | KDE shortcuts, keyboard, personal settings and Firefox integration |
+| `./install/kde-firefox.sh` | [Firefox default and native KDE buttons](desktops/kde/firefox/README.md) |
 | `./install/kde-wallpapers.sh` | KDE-only [wallpaper picker and shortcuts](desktops/kde/wallpapers/README.md) |
 | `./install/kde.sh --system` | Existing SDDM/Wayland login setup |
 | `./install/theme.sh` | Saved appearance, then reassert core settings |

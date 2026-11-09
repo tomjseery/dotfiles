@@ -7,3 +7,9 @@ fi
 source "$repo_root/install/common.bash"
 stow_configs "$repo_root/core/configs" kde
 python3 "$repo_root/scripts/apply-settings.py" "$repo_root/core/settings" --kind kconfig "${dry_run[@]}"
+
+if (( ${#dry_run[@]} )); then
+    "$repo_root/install/kde-firefox.sh" --dry-run
+else
+    "$repo_root/install/kde-firefox.sh"
+fi

@@ -54,6 +54,7 @@ def main():
     config = Path(os.environ.get("XDG_CONFIG_HOME", home / ".config"))
     targets = {
         "kdeglobals": config / "kdeglobals",
+        "mimeapps.list": config / "mimeapps.list",
         "kwinrc": config / "kwinrc",
         "konsolerc": home / ".var/app/org.kde.konsole/config/konsolerc",
         "code.json": config / "Code/User/settings.json",

@@ -9,11 +9,11 @@ Research assets and prior backups remain outside Git at
 
 The user's latest “yep” authorises installing the bounded KDE wallpaper
 switcher: a thumbnail picker for the five selected images and next/previous
-shortcuts. Retain panel, window controls, terminal, browser and Hyprland settings.
-Firefox defaults/native decorations and the panel reference remain deferred.
+shortcuts. That slice retained panel, window controls, terminal, browser and Hyprland settings.
+Firefox is now separately authorised by the user’s selection and accepted native-titlebar preview. The panel reference remains deferred.
 
 Execution checkout: `/home/tommy/projects/dotfiles.worktrees/Feature-KdeWallpaperSwitcher`.
-Branch: `Feature/KdeWallpaperSwitcher`, dependent on parent
+Previous slice: `Feature/KdeWallpaperSwitcher`, dependent on parent
 `Refactor/AgentKeepAwake` at `48d643cba407e2c36cb75c4a805ea8fd3dc38c98`:
 the parent owns the accepted terminal configuration, repository layout and plan.
 Isolation preserves unrelated live-linked KDE edits in the parent checkout.
@@ -49,14 +49,13 @@ CLAUDE.md symlinks, unrelated changes, running sessions and browser data.
 Work in baby steps, one small reviewed change at a time. The video-inspired
 panel refresh below is a deferred idea, not current implementation scope.
 
-1. Implement the small KDE-owned picker and next/previous actions under
-   `desktops/kde/wallpapers/`; use native wallpaper APIs, not the upstream
-   plasma-themer installer or its application recolouring handlers.
-2. Test cycling, failure handling, state recovery and installation idempotence;
-   register three non-conflicting shortcuts and verify against Plasma 6.8.2.
-3. Verify live cycling/readback and restore the original wallpaper; open the
-   picker for Tommy. Record results and commit only the switcher delivery slice.
-4. Browser defaults/decorations and panel work await separate selection.
+1. Wallpaper switcher complete; preserve its installed files, original backup and collection.
+2. Firefox default and native KDE launcher are now authorised, implemented and installed;
+   complete review and record the normal-browser restart requirement.
+3. Existing running Firefox processes keep their old environment. Close all normal
+   browser windows and relaunch through its desktop entry when ready; no forced
+   process termination or live profile edits are authorised/required.
+4. Start-menu icon and cleaner panel remain deferred until selected.
 
 ## Pickup
 
@@ -164,10 +163,9 @@ KDE’s official Colors documentation confirms native accent extraction from wal
 
 ### Current gate
 
-The user requested this addition to the plan. Browser migration and live
-window-decoration changes remain unapplied. First execution action after
-approval: resolve the active Firefox package, then verify native KDE controls
-with a separate disposable profile before changing the user's browser.
+Superseded by the separately authorised and accepted Firefox preview and active
+implementation slice below. Default browser is now Firefox; running normal
+Firefox processes need a normal close/relaunch to inherit native controls.
 
 ## Deferred idea: cleaner Catppuccin panel
 
@@ -251,3 +249,38 @@ merge was performed. The installed wrapper points into this checkout, so keep
 it until the component is integrated and the installer rerun from its final
 checkout. Plugin review helpers were available and used despite the absence of
 a repository-local engineering runtime.
+
+## Active slice — Firefox native KDE integration
+
+User selected Firefox default and matching window buttons, accepted the separate
+preview, and explicitly requested permanent dotfiles KDE configuration.
+Branch `Feature/KdeFirefoxIntegration` starts at wallpaper parent `9641ab5`;
+reuse its clean checkout to keep the one canonical plan without another writer.
+Investigation L3 complete; implementation/review L4: bounded session-aware
+launcher plus core browser defaults. No model switch is claimed. No browser
+profile preferences/CSS or Hyprland files are edited.
+
+Native Arch Firefox is running. Tested `MOZ_GTK_TITLEBAR_DECORATION=none` in a
+separate disposable profile, without changing browser.tabs.inTitlebar. It makes
+Firefox report custom GTK decorations unavailable so KWin draws the titlebar.
+KWin read-only geometry confirmed a 28px native titlebar on the preview versus
+zero frame/client offset on the existing instance. User visually accepted it.
+This replaces the earlier candidate mechanism (`system` plus a profile pref).
+KDE’s Klassy style/order are already permanently owned by
+`themes/current/settings/kconfig/kwinrc` and `themes/current/files/.config/klassyrc`.
+Retain these single owners; do not duplicate icon files or add window rules.
+
+The generated user Firefox desktop entry calls a wrapper that sets the
+environment override only for KDE, forwards all arguments and runs native
+Firefox. Existing Firefox processes require a normal restart to inherit it;
+do not terminate the user's running session automatically.
+
+Firefox validation: three component tests and three existing installer tests
+passed, including repeat installation, MIME merge/restore preservation, session
+scoping and argument forwarding. Bash syntax and desktop-file validation passed. Shellcheck is not installed;
+that optional check was unavailable. Installed twice successfully; xdg-settings get/check and all
+four xdg-mime queries now return firefox.desktop, as does KDE BrowserApplication.
+The generated launcher uses `/usr/bin/env` followed by its quoted absolute path
+so both paths containing spaces and xdg-utils' simple executable lookup work.
+No browser process was stopped; the user's accepted preview remains separate.
+Native code review pending.

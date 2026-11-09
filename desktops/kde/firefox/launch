@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# Firefox's GTK heuristic normally selects client-drawn controls on Wayland.
+# Disabling its custom GTK decoration lets KWin provide the normal titlebar.
+case ":${XDG_CURRENT_DESKTOP-}:" in
+    *:KDE:*) export MOZ_GTK_TITLEBAR_DECORATION=none ;;
+esac
+exec /usr/lib/firefox/firefox "$@"
