@@ -72,7 +72,7 @@ popupWidth=663
 
 [Containments][237][Applets][238][Configuration][General]
 favoritesPortedToKAstats=true
-icon=file:///home/tommy/.local/share/icons/custom/plasma-launcher-reference.png
+icon=file:///home/tommy/.local/share/icons/custom/plasma-launcher-monochrome.png
 
 [Containments][237][Applets][239]
 immutability=1

@@ -338,7 +338,7 @@ actual supplied artwork remains open. The mistake was an unverified visual
 identification, not a request for a different launcher. Compare rendered artwork
 against the screenshot before proposing another live application.
 
-## Correction — use the supplied icon image directly
+## Rejected correction — screenshot crop
 
 User reiterated that they want the exact screenshot icon, not a guessed theme
 substitute. Copied the supplied 23×20 PNG without modification into the existing
@@ -347,3 +347,20 @@ The source and installed asset match the supplied file byte for byte. Applied
 that unique PNG to Kickoff widget 238 and saved the same icon path in the panel
 source. Plasma readback confirms the exact PNG path. Original anime asset remains
 untouched. No fullscreen or taskbar-visibility action is needed from the user.
+
+## Corrected implementation — clean transparent Plasma logo
+
+User clarified that the screenshot is a visual reference; the desired asset is
+a clean transparent PNG of that logo. The previous screenshot-as-icon attempt
+was wrong and is removed from both the theme package and live icon path.
+Found official KDE artwork at
+https://kde.org/stuff/clipart/logo/plasma-logo-monochrome.svg (monochrome Plasma
+logo; symbolic launcher name commonly start-here-kde-symbolic). Preserved that
+vector shape, recoloured it to saved theme text #cdd6f4, and exported directly
+with Qt SVG to a 256×256 transparent PNG. Stored editable SVG, PNG and source
+notes under the existing theme Stow package's `.local/share/icons/custom/`.
+Verified the PNG alpha channel, transparent corners/background and foreground
+colour; visually inspected the clean rendered artwork before application.
+Applied the uniquely named plasma-launcher-monochrome.png; Plasma readback
+confirmed its exact path. Only the launcher icon changed. No fullscreen action
+or new selection is required from the user.
