@@ -1,0 +1,13 @@
+[Icon Theme]
+Name=Papirus Dark — Discord
+Comment=Papirus-Dark with the standard Discord icon for Vesktop
+Inherits=Papirus-Dark
+Directories=64x64/apps
+FollowsColorScheme=true
+
+[64x64/apps]
+Size=64
+Type=Scalable
+MinSize=16
+MaxSize=512
+Context=Applications

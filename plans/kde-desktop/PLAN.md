@@ -456,3 +456,22 @@ incremental native review is clean. Canonical artifact:
 live icon theme is Papirus-Dark. No mouse behaviour was modified. The shared
 mouse reorganisation/repair requirements above are recorded for the deferred
 work, not implemented or verified cross-desktop yet.
+
+## Vesktop icon correction — standard purple Discord
+
+User requests replacing Papirus Vesktop's rainbow application icon with the
+standard purple Discord icon. Added the tiny KDE-selected Papirus-Dark-Discord
+overlay: inherits Papirus-Dark, maps vesktop.svg and discord.svg to the installed
+Papirus Discord artwork (#5865f2, the normal Discord blurple colour). All other
+icons remain inherited. This uses the pack's real artwork; no invented drawing,
+screenshot crop, system-file edit or Discord application-data change.
+Updated the existing icon installer to link the owned user overlay safely and
+refuse unrelated existing directories. Live refresh uses KDE's icon-change signal.
+
+Discord icon verification: applied profile twice successfully. Qt's real icon
+loader resolves Vesktop to the installed Discord SVG, pixel-identical at
+24/32/48/64/128px. Rendered icon visually inspected; no rainbow artwork remains
+in that resolution path. No-session --packages-only mode registers the local
+overlay while leaving live kdeglobals byte-identical, so the documented fresh
+theme setup can resolve the selected icon profile. Bash syntax and diff checks
+passed. The custom Plasma launcher icon is independent and remains unchanged.
