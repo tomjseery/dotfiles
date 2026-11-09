@@ -90,6 +90,36 @@ class WallpaperTests(unittest.TestCase):
                 self.collection.restore()
             plasma.assert_not_called()
 
+    def test_double_click_enables_restore_after_first_backup(self):
+        os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
+        from PyQt6.QtCore import QTimer
+        from PyQt6.QtWidgets import QApplication, QDialog, QListWidget, QPushButton
+        app = QApplication.instance() or QApplication([])
+        failures = []
+
+        def fake_apply(index):
+            self.collection.state.mkdir(exist_ok=True)
+            (self.collection.state / 'original.json').write_text(json.dumps(self.before))
+
+        def interact():
+            dialog = next(d for d in app.topLevelWidgets() if isinstance(d, QDialog))
+            try:
+                restore = next(b for b in dialog.findChildren(QPushButton) if b.text() == 'Restore original')
+                self.assertFalse(restore.isEnabled())
+                choices = dialog.findChild(QListWidget)
+                choices.itemDoubleClicked.emit(choices.item(0))
+                self.assertTrue(restore.isEnabled())
+            except BaseException as error:
+                failures.append(error)
+            finally:
+                dialog.close()
+
+        with patch.object(self.collection, 'current_index', return_value=None), patch.object(self.collection, 'apply', side_effect=fake_apply):
+            QTimer.singleShot(50, interact)
+            wallpapers.picker(self.collection)
+        if failures:
+            raise failures[0]
+
     def test_install_idempotence_and_unrelated_file_refusal(self):
         env = dict(os.environ, HOME=str(self.root), XDG_DATA_HOME=str(self.root / 'data'))
         command = [str(ROOT / 'install/kde-wallpapers.sh'), '--files-only']

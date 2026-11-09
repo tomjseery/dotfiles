@@ -228,4 +228,10 @@ and previous actions invoked through KGlobalAccel cycled and wrapped correctly.
 Original animated wallpaper restored and its plugin/settings readback matched
 the starting snapshot. Physical keypress delivery has not been simulated.
 No panel/browser/terminal/Hyprland settings were edited by this component.
-Review pending before final completion.
+Native review found one first-use UI defect: double-click Apply did not enable
+Restore until reopening. Fixed the shared action handler and added a Qt signal
+regression test. Nine focused tests pass; incremental review follows.
+User requested explicit preservation of the existing wallpaper: copied both
+England animated WebM and still PNG, their original-plugin snapshot and video
+settings to `~/Pictures/Wallpapers/backups/england-before-switcher-2026-11-09/`.
+Both copied assets match originals by SHA-256; originals remain untouched.

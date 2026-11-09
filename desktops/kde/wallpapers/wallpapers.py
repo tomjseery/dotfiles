@@ -176,6 +176,8 @@ def picker(collection):
                           else 'Applied: ' + collection.items[current]['title'])
         except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
             QMessageBox.warning(dialog, 'Wallpaper could not be changed', str(error))
+        finally:
+            restore.setEnabled((collection.state / 'original.json').exists())
 
     choices.currentRowChanged.connect(show_selection)
     previous.clicked.connect(lambda: choices.setCurrentRow((choices.currentRow() - 1) % len(collection.items)))
@@ -184,7 +186,6 @@ def picker(collection):
     choices.itemDoubleClicked.connect(lambda _: action(lambda: collection.apply(choices.currentRow())))
     restore.clicked.connect(lambda: action(collection.restore))
     restore.setEnabled((collection.state / 'original.json').exists())
-    apply.clicked.connect(lambda: restore.setEnabled((collection.state / 'original.json').exists()))
     choices.setCurrentRow(collection.current_index() or 0)
     old_resize = dialog.resizeEvent
     def resized(event):
