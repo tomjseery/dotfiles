@@ -283,4 +283,7 @@ four xdg-mime queries now return firefox.desktop, as does KDE BrowserApplication
 The generated launcher uses `/usr/bin/env` followed by its quoted absolute path
 so both paths containing spaces and xdg-utils' simple executable lookup work.
 No browser process was stopped; the user's accepted preview remains separate.
-Native code review pending.
+Native review found two recovery defects: full KDE entry-point ordering backed
+up defaults after the merge, and restore read the upstream Firefox desktop entry.
+Both fixed with focused regression coverage. Four component tests and the
+existing three installer tests pass. Incremental review pending.

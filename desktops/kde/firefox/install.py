@@ -58,7 +58,9 @@ def main():
         config / 'mimeapps.list': (REPO / 'core/settings/kconfig/mimeapps.list').read_text(),
     }
     # Preflight all conflicts/merges before touching live files.
-    changes = {entry: desktop_entry(Path('/usr/share/applications/firefox.desktop').read_text(), launcher)}
+    changes = {} if args.restore else {
+        entry: desktop_entry(Path('/usr/share/applications/firefox.desktop').read_text(), launcher)
+    }
     for target, overlay in overlays.items():
         if target.is_symlink():
             raise RuntimeError(f'Refusing settings symlink: {target}')

@@ -45,7 +45,12 @@ class FirefoxTests(unittest.TestCase):
                     self.assertEqual(first, mime.read_text())
                 self.assertIn('x-scheme-handler/http=firefox.desktop', first)
                 mime.write_text(mime.read_text() + 'audio/flac=player.desktop\n')
-                with patch('sys.argv', ['install.py', '--restore']):
+                read_text = Path.read_text
+                def without_upstream(path, *args, **kwargs):
+                    if str(path) == '/usr/share/applications/firefox.desktop':
+                        raise FileNotFoundError('Firefox package removed')
+                    return read_text(path, *args, **kwargs)
+                with patch('sys.argv', ['install.py', '--restore']), patch.object(Path, 'read_text', without_upstream):
                     installer.main()
                 self.assertIn('x-scheme-handler/http=google-chrome.desktop', mime.read_text())
                 self.assertIn('image/png=viewer.desktop', mime.read_text())
@@ -53,6 +58,29 @@ class FirefoxTests(unittest.TestCase):
                 self.assertNotIn('application/xhtml+xml=', mime.read_text())
                 self.assertIn('Keep=yes', (config / 'kdeglobals').read_text())
                 self.assertFalse((home / 'data/applications/firefox.desktop').exists())
+
+    def test_full_kde_entry_point_backs_up_before_core_merge(self):
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory)
+            config = home / '.config'
+            config.mkdir()
+            (config / 'kdeglobals').write_text('[General]\nBrowserApplication=google-chrome.desktop\n')
+            (config / 'mimeapps.list').write_text('[Default Applications]\nx-scheme-handler/http=google-chrome.desktop\n')
+            tools = home / 'tools'
+            tools.mkdir()
+            for name in ['kbuildsycoca6', 'update-desktop-database']:
+                stub = tools / name
+                stub.write_text('#!/bin/sh\nexit 0\n')
+                stub.chmod(0o755)
+            env = dict(os.environ, HOME=str(home), XDG_CONFIG_HOME=str(config),
+                       XDG_DATA_HOME=str(home / 'data'), XDG_STATE_HOME=str(home / 'state'),
+                       XDG_CACHE_HOME=str(home / 'cache'), PATH=str(tools) + ':' + os.environ['PATH'])
+            result = subprocess.run([str(ROOT / 'install/kde.sh')], env=env, text=True, capture_output=True)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            result = subprocess.run([str(ROOT / 'install/kde-firefox.sh'), '--restore'], env=env, text=True, capture_output=True)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn('BrowserApplication=google-chrome.desktop', (config / 'kdeglobals').read_text())
+            self.assertIn('x-scheme-handler/http=google-chrome.desktop', (config / 'mimeapps.list').read_text())
 
     def test_entry_keeps_actions_and_refuses_unknown_exec(self):
         source = '[Desktop Entry]\nExec=/usr/lib/firefox/firefox %u\n[Desktop Action private]\nExec=/usr/lib/firefox/firefox --private-window %u\n'
