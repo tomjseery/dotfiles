@@ -55,11 +55,11 @@ def patch_shell(shell: Path, patch: Path, enabled: bool) -> None:
 
 
 def guide_hooks_installed(shell: Path) -> bool:
-    return "shortcutGuide" in (shell / "shell.qml").read_text(
+    return "shortcutguide" in (shell / "shell.qml").read_text(
         encoding="utf-8"
-    ) or "shortcutGuideButton" in (shell / "modules/ii/bar/BarContent.qml").read_text(
-        encoding="utf-8"
-    )
+    ).lower() or "shortcutGuideButton" in (
+        shell / "modules/ii/bar/BarContent.qml"
+    ).read_text(encoding="utf-8")
 
 
 def stage_hyprland(runtime: Path, repo: Path, enabled: bool) -> None:

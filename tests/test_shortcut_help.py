@@ -166,3 +166,32 @@ def test_disabled_guide_preserves_custom_shell_layout(
     result = invoke(tmp_path, "--hyprland", "off")
     assert result.returncode == 0, result.stderr
     assert bar.read_text(encoding="utf-8") == customized
+
+
+@pytest.mark.parametrize("dry_run", [False, True])
+def test_partial_guide_refuses_deletion_with_dangling_component(
+    tmp_path: Path, reconstructed: Path, dry_run: bool
+) -> None:
+    runtime = tmp_path / ".local/share/dotfiles/end4-pc-trial"
+    shutil.copytree(reconstructed, runtime, symlinks=True)
+    assert invoke(tmp_path, "--hyprland", "on").returncode == 0
+    shell = runtime / "config/quickshell/ii/shell.qml"
+    shell.write_text(
+        shell.read_text(encoding="utf-8").replace(
+            "import qs.modules.ii.shortcutGuide\n", ""
+        ),
+        encoding="utf-8",
+    )
+    bar = runtime / "config/quickshell/ii/modules/ii/bar/BarContent.qml"
+    bar.write_text(
+        bar.read_text(encoding="utf-8").replace(
+            '.filter(name => name !== "shortcutGuideButton").concat(["shortcutGuideButton"])',
+            "",
+        ),
+        encoding="utf-8",
+    )
+    before = snapshot(tmp_path)
+    result = invoke(tmp_path, "--hyprland", "off", *(["--dry-run"] if dry_run else []))
+    assert result.returncode != 0
+    assert "conflict" in result.stderr
+    assert snapshot(tmp_path) == before
