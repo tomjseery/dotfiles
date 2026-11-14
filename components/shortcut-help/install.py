@@ -54,11 +54,21 @@ def patch_shell(shell: Path, patch: Path, enabled: bool) -> None:
     subprocess.run([*command, *direction], check=True, stdout=subprocess.DEVNULL)
 
 
+def guide_hooks_installed(shell: Path) -> bool:
+    return "shortcutGuide" in (shell / "shell.qml").read_text(
+        encoding="utf-8"
+    ) or "shortcutGuideButton" in (shell / "modules/ii/bar/BarContent.qml").read_text(
+        encoding="utf-8"
+    )
+
+
 def stage_hyprland(runtime: Path, repo: Path, enabled: bool) -> None:
     source = repo / "desktops/hyprland/shortcut-help"
     shell = runtime / "config/quickshell/ii"
-    patch_shell(runtime / "config", source / "descriptions.patch", True)
-    patch_shell(shell, source / "guide.patch", enabled)
+    if enabled:
+        patch_shell(runtime / "config", source / "descriptions.patch", True)
+    if enabled or guide_hooks_installed(shell):
+        patch_shell(shell, source / "guide.patch", enabled)
     manifest = json.loads((source / "files.json").read_text(encoding="utf-8"))
     for relative, origin in manifest.items():
         target = shell / relative
@@ -107,46 +117,51 @@ def hyprland_changes(
             str(patch),
             "--dry-run",
         ]
-        applies = (
-            subprocess.run(
-                [*command, *reverse], check=False, capture_output=True
-            ).returncode
-            == 0
-        )
-        if not applies:
-            opposite = [] if not enabled else ["--reverse"]
-            if subprocess.run(
-                [*command, *opposite], check=False, capture_output=True
+        applies = False
+        if enabled or guide_hooks_installed(shell):
+            applies = (
+                subprocess.run(
+                    [*command, *reverse], check=False, capture_output=True
+                ).returncode
+                == 0
+            )
+            if not applies:
+                opposite = [] if not enabled else ["--reverse"]
+                if subprocess.run(
+                    [*command, *opposite], check=False, capture_output=True
+                ).returncode:
+                    raise ValueError(
+                        "Shortcut Guide patch conflicts with local shell changes"
+                    )
+        changes = []
+        if enabled:
+            descriptions = source / "descriptions.patch"
+            describe_command = [
+                "patch",
+                "--batch",
+                "--forward",
+                "-p1",
+                "-d",
+                str(runtime / "config"),
+                "-i",
+                str(descriptions),
+                "--dry-run",
+            ]
+            if (
+                subprocess.run(
+                    describe_command, check=False, capture_output=True
+                ).returncode
+                == 0
+            ):
+                changes.append(
+                    Change(runtime / "config/hypr/hyprland/keybinds.lua", b"")
+                )
+            elif subprocess.run(
+                [*describe_command, "--reverse"], check=False, capture_output=True
             ).returncode:
                 raise ValueError(
-                    "Shortcut Guide patch conflicts with local shell changes"
+                    "Shortcut descriptions conflict with local Hyprland changes"
                 )
-        changes = []
-        descriptions = source / "descriptions.patch"
-        describe_command = [
-            "patch",
-            "--batch",
-            "--forward",
-            "-p1",
-            "-d",
-            str(runtime / "config"),
-            "-i",
-            str(descriptions),
-            "--dry-run",
-        ]
-        if (
-            subprocess.run(
-                describe_command, check=False, capture_output=True
-            ).returncode
-            == 0
-        ):
-            changes.append(Change(runtime / "config/hypr/hyprland/keybinds.lua", b""))
-        elif subprocess.run(
-            [*describe_command, "--reverse"], check=False, capture_output=True
-        ).returncode:
-            raise ValueError(
-                "Shortcut descriptions conflict with local Hyprland changes"
-            )
         if applies:
             for line in patch.read_text(encoding="utf-8").splitlines():
                 if line.startswith("+++ b/"):

@@ -15,9 +15,9 @@ locked bindings and submaps remain visible. Guide rows never dispatch actions.
 
 Apply `guide.patch` with `-p1` at `config/quickshell/ii`, after the existing
 base and Quickshell patches. Apply `descriptions.patch` with `-p1` at `config`
-for both enabled and disabled builds: descriptions belong to binding definitions,
-independently of whether the guide is installed. It labels generated workspace
-bindings as well as static actions. Copy these owned files only when enabled:
+when enabling the guide. It labels generated workspace bindings as well as static
+actions. Disabling does not require this patch or rewrite existing descriptions,
+so custom binding definitions continue to work independently of the guide. Copy these owned files only when enabled:
 
 | Source | Relative destination beneath `config/quickshell/ii` |
 | --- | --- |

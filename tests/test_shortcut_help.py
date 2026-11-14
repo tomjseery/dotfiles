@@ -130,3 +130,39 @@ def test_hyprland_enable_disable_and_dry_run_preserve_user_state(
     assert not (shell / "modules/ii/shortcutGuide/ShortcutGuide.qml").exists()
     assert "quickshell:cheatsheetToggle" not in keybinds.read_text(encoding="utf-8")
     assert cfg.read_bytes() == original
+
+
+def test_disabled_guide_preserves_customized_binding_definitions(
+    tmp_path: Path, reconstructed: Path
+) -> None:
+    runtime = tmp_path / ".local/share/dotfiles/end4-pc-trial"
+    shutil.copytree(reconstructed, runtime, symlinks=True)
+    keybinds = runtime / "config/hypr/hyprland/keybinds.lua"
+    original = keybinds.read_text(encoding="utf-8")
+    customized = original.replace(
+        'hl.bind("SUPER + SUPER_R", searchToggle, { release = true',
+        'hl.bind("SUPER + SUPER_R", searchToggle, { release = false',
+    )
+    assert customized != original
+    keybinds.write_text(customized, encoding="utf-8")
+    result = invoke(tmp_path, "--hyprland", "off")
+    assert result.returncode == 0, result.stderr
+    assert keybinds.read_text(encoding="utf-8") == customized
+
+
+def test_disabled_guide_preserves_custom_shell_layout(
+    tmp_path: Path, reconstructed: Path
+) -> None:
+    runtime = tmp_path / ".local/share/dotfiles/end4-pc-trial"
+    shutil.copytree(reconstructed, runtime, symlinks=True)
+    bar = runtime / "config/quickshell/ii/modules/ii/bar/BarContent.qml"
+    original = bar.read_text(encoding="utf-8")
+    customized = original.replace(
+        "filterLayout(Config.options.bar.layouts.rightLayout)",
+        'filterLayout(Config.options.bar.layouts.rightLayout).filter(widget => widget !== "unused")',
+    )
+    assert customized != original
+    bar.write_text(customized, encoding="utf-8")
+    result = invoke(tmp_path, "--hyprland", "off")
+    assert result.returncode == 0, result.stderr
+    assert bar.read_text(encoding="utf-8") == customized
