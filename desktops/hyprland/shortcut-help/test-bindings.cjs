@@ -73,3 +73,5 @@ const letters = bindings.entries([
     {modmask:4,key:"Z",description:"Zzz"},
 ]);
 assert.equal(bindings.filtered(letters,"All","i").length,1,"A letter key must not be discarded as an English filler word");
+const opaque = bindings.entries([{modmask:64,key:"R",description:"App overview",dispatcher:"HL.Dispatcher(exec_cmd)",arg:"12345"}]);
+assert.equal(bindings.filtered(opaque,"All","12345").length,0,"Internal callback IDs must not create irrelevant search results");

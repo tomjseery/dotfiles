@@ -263,8 +263,7 @@ function entries(bindings, sourceTree) {
             category: group, context: context.join(" · "),
             essential: !bind.release && !/workspace number|keypad/.test(description.toLowerCase())
                 && /app: terminal|toggle search|app overview|file manager|launcher|switch to next window|close window|window: close$|window: focus|window: float|window: fullscreen$|window: maximize|screen snip|workspace: focus [1-3] \(|shortcut guide|cheatsheet|snap|lock screen|session: lock/.test(description.toLowerCase()),
-            searchable: (shortcut + " " + description + " " + note.title + " " + note.detail + " " + note.keywords + " " + group + " " + context.join(" ")
-                + " " + (bind.dispatcher || "") + " " + (bind.arg || "")).toLowerCase() };
+            searchable: (shortcut + " " + description + " " + note.title + " " + note.detail + " " + note.keywords + " " + group + " " + context.join(" ")).toLowerCase() };
     });
 }
 
