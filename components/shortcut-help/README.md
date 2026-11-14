@@ -1,6 +1,6 @@
 # Help & shortcuts
 
-The optional **Shortcut Guide** puts a labelled **Shortcuts** button in the Hyprland top
+The optional **Shortcut Guide** puts a small keyboard icon in the Hyprland top
 bar. Click it or press **Win+/** to open a searchable cheat sheet. Press **Escape**,
 click outside, or press **Win+/** again to close it. It starts hidden and does not
 move or resize application windows.

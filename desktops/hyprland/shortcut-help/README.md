@@ -1,6 +1,6 @@
 # Shortcut Guide shell module
 
-This optional module supplies the labelled top-bar Shortcuts button and compact searchable
+This optional module supplies the top-bar keyboard button and compact searchable
 Hyprland cheat sheet. The feature installer owns its selection; the panel starts
 closed. Click the button or press Win+/ to toggle it, and Escape or a click outside
 to close it. Searching checks all categories; with no search, Essentials highlights
