@@ -263,6 +263,8 @@ def main() -> None:
     # Installation choices belong to the user's dotfiles profile outside it.
     config = args.home / ".config"
     canonical = config / "dotfiles/features.json"
+    if args.features is not None and not args.features.is_file():
+        raise ValueError(f"Requested feature profile does not exist: {args.features}")
     selected = Selection.read(
         args.features or (canonical if canonical.exists() else repo / "config.json")
     )

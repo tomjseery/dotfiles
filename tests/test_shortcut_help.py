@@ -60,6 +60,21 @@ def test_invalid_choices_refused_before_writes(
     assert snapshot(tmp_path) == before
 
 
+def test_missing_explicit_profile_does_not_replace_saved_choice(tmp_path: Path) -> None:
+    saved = tmp_path / ".config/dotfiles/features.json"
+    saved.parent.mkdir(parents=True)
+    saved.write_text(
+        '{"schema_version":1,"features":{"shortcut_guide":true}}', encoding="utf-8"
+    )
+    before = snapshot(tmp_path)
+    result = invoke(
+        tmp_path, "--features", str(tmp_path / "missing.json"), "--apply", "selection"
+    )
+    assert result.returncode != 0
+    assert "does not exist" in result.stderr
+    assert snapshot(tmp_path) == before
+
+
 @pytest.fixture(scope="module")
 def reconstructed(tmp_path_factory: pytest.TempPathFactory) -> Path:
     path = tmp_path_factory.mktemp("shortcut-reconstruction")
