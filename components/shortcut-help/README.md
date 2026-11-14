@@ -6,7 +6,11 @@ click outside, or press **Win+/** again to close it. It starts hidden and does n
 move or resize application windows.
 
 Search for an action such as `screenshot`, or a key such as `Win+Shift`. Search
-covers every category; **All** shows every active desktop binding. The guide reads
+covers every category; **All shortcuts** shows every active desktop binding.
+**Start here** collects everyday actions. A category sidebar separates windows,
+workspaces, apps, screen capture, sound, desktop tools and power controls.
+Larger note cards use a diagram, readable key labels and a short explanation;
+expand “other shortcuts” to see alternative key combinations for the same action. The guide reads
 Hyprland's effective bindings, including mouse controls and custom mappings, and
 refreshes after configuration reloads. Descriptions live beside the bindings.
 Application-specific shortcuts belong to their applications' own configurations.

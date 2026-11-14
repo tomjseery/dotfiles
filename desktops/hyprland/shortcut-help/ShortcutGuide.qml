@@ -18,6 +18,17 @@ Scope {
     property var bindings: []
     property string readError: ""
     property string category: "Essentials"
+    readonly property var categories: [
+        {key: "Essentials", label: "Start here", icon: "star", hint: "Everyday controls worth learning first"},
+        {key: "Windows", label: "Move & resize", icon: "open_with", hint: "Arrange windows and switch between them"},
+        {key: "Workspaces", label: "Workspaces", icon: "view_carousel", hint: "Separate desktops for different tasks"},
+        {key: "Applications", label: "Open apps", icon: "apps", hint: "Find apps and open your usual tools"},
+        {key: "Screenshots", label: "Screen capture", icon: "screenshot_region", hint: "Screenshots, recordings and screen tools"},
+        {key: "Media", label: "Sound & media", icon: "volume_up", hint: "Sound, microphone and playback controls"},
+        {key: "Desktop", label: "Desktop tools", icon: "desktop_windows", hint: "Panels, appearance and desktop helpers"},
+        {key: "Session", label: "Lock & power", icon: "lock", hint: "Lock, sleep and session controls"},
+        {key: "All", label: "All shortcuts", icon: "keyboard", hint: "Every configured binding, grouped into notes"}
+    ]
     readonly property var entries: Bindings.entries(bindings, HyprlandKeybinds.keybinds)
 
     function refresh() {
@@ -89,6 +100,11 @@ Scope {
             WlrLayershell.namespace: "quickshell:shortcutGuide"
             WlrLayershell.layer: WlrLayer.Overlay
             WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
+            Shortcut {
+                sequence: "Escape"
+                context: Qt.ApplicationShortcut
+                onActivated: GuideState.shown = false
+            }
 
             MouseArea {
                 anchors.fill: parent
@@ -101,14 +117,14 @@ Scope {
                 id: card
                 anchors.right: parent.right
                 anchors.top: parent.top
-                anchors.rightMargin: Math.min(12, window.width / 4)
-                anchors.topMargin: Math.min(Appearance.sizes.barHeight + 12, window.height / 4)
-                width: Math.max(1, Math.min(560, window.width - anchors.rightMargin * 2))
-                height: Math.max(1, Math.min(650, window.height - anchors.topMargin - 12))
-                radius: Appearance.rounding.normal
-                color: Appearance.colors.colLayer0
+                anchors.rightMargin: Math.min(16, window.width / 4)
+                anchors.topMargin: Math.min(Appearance.sizes.barHeight + 16, window.height / 4)
+                width: Math.max(1, Math.min(1000, window.width - anchors.rightMargin * 2))
+                height: Math.max(1, Math.min(1000, window.height - anchors.topMargin - 16))
+                radius: 20
+                color: Qt.rgba(Appearance.colors.colLayer0.r, Appearance.colors.colLayer0.g, Appearance.colors.colLayer0.b, 1)
                 border.width: 1
-                border.color: Appearance.colors.colLayer1
+                border.color: Appearance.colors.colPrimaryContainer
                 clip: true
 
                 MouseArea {
@@ -119,8 +135,8 @@ Scope {
 
                 ColumnLayout {
                     anchors.fill: parent
-                    anchors.margins: 16
-                    spacing: 10
+                    anchors.margins: 24
+                    spacing: 16
                     Keys.onEscapePressed: event => {
                         GuideState.shown = false;
                         event.accepted = true;
@@ -128,146 +144,275 @@ Scope {
 
                     RowLayout {
                         Layout.fillWidth: true
-                        MaterialSymbol { text: "keyboard"; iconSize: 24; color: Appearance.colors.colPrimary }
-                        StyledText {
-                            text: "Shortcut Guide"
-                            font.pixelSize: Appearance.font.pixelSize.large
-                            font.weight: Font.DemiBold
+                        spacing: 12
+                        MaterialSymbol { text: "keyboard"; iconSize: 32; color: Appearance.colors.colPrimary }
+                        ColumnLayout {
                             Layout.fillWidth: true
+                            spacing: 4
+                            StyledText {
+                                text: "Shortcut Guide"
+                                font.pixelSize: 26
+                                font.weight: Font.DemiBold
+                            }
+                            StyledText {
+                                text: "Find a shortcut by what you want to do."
+                                font.pixelSize: 17
+                                color: Appearance.colors.colOnLayer0
+                                opacity: 0.85
+                            }
                         }
                         RippleButton {
-                            implicitWidth: 32
-                            implicitHeight: 32
+                            implicitWidth: 40
+                            implicitHeight: 40
                             colBackground: Appearance.colors.colLayer1
-                            contentItem: MaterialSymbol { text: "refresh"; iconSize: 18; color: Appearance.colors.colOnLayer0; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
+                            contentItem: MaterialSymbol { text: "refresh"; iconSize: 22; color: Appearance.colors.colOnLayer0; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
                             onClicked: root.refresh()
                             ToolTip.visible: hovered
                             ToolTip.text: "Refresh shortcuts"
                             Accessible.name: "Refresh shortcuts"
                         }
                         RippleButton {
-                            implicitWidth: 32
-                            implicitHeight: 32
+                            implicitWidth: 40
+                            implicitHeight: 40
                             colBackground: Appearance.colors.colLayer1
-                            contentItem: MaterialSymbol { text: "close"; iconSize: 18; color: Appearance.colors.colOnLayer0; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
+                            contentItem: MaterialSymbol { text: "close"; iconSize: 22; color: Appearance.colors.colOnLayer0; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
                             onClicked: GuideState.shown = false
                             Accessible.name: "Close Shortcut Guide"
                         }
                     }
                     StyledText {
                         Layout.fillWidth: true
-                        text: "Super = Windows-logo key · Esc closes this panel"
-                        font.pixelSize: Appearance.font.pixelSize.small
-                        color: Appearance.colors.colOnSurfaceVariant
+                        text: "Win is the Windows-logo key. Hold keys joined by + together. Esc closes these notes."
+                        font.pixelSize: 16
+                        color: Appearance.colors.colOnLayer0
                         wrapMode: Text.WordWrap
                     }
                     TextField {
                         id: search
+                        focus: true
                         Layout.fillWidth: true
-                        placeholderText: "Search an action or shortcut…"
+                        placeholderText: "Try “move a window”, “take a screenshot”, or “volume”…"
                         color: Appearance.colors.colOnLayer0
                         placeholderTextColor: Appearance.colors.colOnSurfaceVariant
-                        font.pixelSize: Appearance.font.pixelSize.normal
-                        padding: 10
+                        font.pixelSize: 18
+                        padding: 14
                         background: Rectangle {
                             color: Appearance.colors.colLayer1
-                            radius: 8
+                            radius: 10
                             border.width: 1
-                            border.color: search.activeFocus ? Appearance.colors.colPrimary : Appearance.colors.colLayer1
+                            border.color: search.activeFocus ? Appearance.colors.colPrimary : Appearance.colors.colPrimaryContainer
                         }
                         Component.onCompleted: forceActiveFocus()
-                        Keys.onEscapePressed: event => {
-                            GuideState.shown = false;
-                            event.accepted = true;
-                        }
+                        Keys.onEscapePressed: event => { GuideState.shown = false; event.accepted = true; }
                         Keys.onDownPressed: list.forceActiveFocus()
                     }
-                    Flow {
-                        Layout.fillWidth: true
-                        spacing: 4
-                        Repeater {
-                            model: ["Essentials", "All", "Windows", "Workspaces", "Applications", "Screenshots", "Media", "Desktop", "Session"]
-                            delegate: RippleButton {
-                                required property string modelData
-                                implicitWidth: chipLabel.implicitWidth + 16
-                                implicitHeight: 30
-                                toggled: root.category === modelData
-                                colBackground: Appearance.colors.colLayer1
-                                onClicked: root.category = modelData
-                                contentItem: StyledText {
-                                    id: chipLabel
-                                    text: modelData
-                                    font.pixelSize: Appearance.font.pixelSize.small
-                                    horizontalAlignment: Text.AlignHCenter
-                                    verticalAlignment: Text.AlignVCenter
-                                    color: parent.toggled ? Appearance.colors.colOnPrimary : Appearance.colors.colOnLayer0
-                                }
-                            }
-                        }
-                    }
-                    StyledText {
-                        Layout.fillWidth: true
-                        text: root.readError || (list.count + " shown · " + root.bindings.length + " configured shortcuts")
-                        color: Appearance.colors.colOnSurfaceVariant
-                        font.pixelSize: Appearance.font.pixelSize.small
-                        wrapMode: Text.WordWrap
-                    }
-                    ListView {
-                        id: list
+                    RowLayout {
                         Layout.fillWidth: true
                         Layout.fillHeight: true
-                        clip: true
-                        spacing: 6
-                        boundsBehavior: Flickable.StopAtBounds
-                        model: Bindings.filtered(root.entries, root.category, search.text)
-                        ScrollBar.vertical: ScrollBar {}
-                        Keys.onEscapePressed: GuideState.shown = false
-                        delegate: Rectangle {
-                            id: row
-                            required property var modelData
-                            width: list.width
-                            implicitHeight: entry.implicitHeight + 16
-                            radius: 8
+                        spacing: 18
+                        Rectangle {
+                            Layout.preferredWidth: Math.min(196, card.width * 0.25)
+                            Layout.fillHeight: true
                             color: Appearance.colors.colLayer1
-                            ColumnLayout {
-                                id: entry
-                                anchors.left: parent.left
-                                anchors.right: parent.right
-                                anchors.top: parent.top
+                            radius: 12
+                            ListView {
+                                anchors.fill: parent
                                 anchors.margins: 8
-                                spacing: 3
-                                StyledText {
-                                    Layout.fillWidth: true
-                                    text: row.modelData.description
-                                    wrapMode: Text.WordWrap
-                                    font.pixelSize: Appearance.font.pixelSize.small
+                                spacing: 6
+                                clip: true
+                                model: root.categories
+                                delegate: RippleButton {
+                                    id: categoryButton
+                                    required property var modelData
+                                    objectName: "shortcutCategory_" + modelData.key
+                                    width: ListView.view.width
+                                    implicitHeight: Math.max(48, categoryLabel.implicitHeight + 18)
+                                    toggled: root.category === modelData.key
+                                    colBackground: "transparent"
+                                    onClicked: { root.category = modelData.key; search.text = ""; }
+                                    Accessible.name: modelData.label
+                                    contentItem: RowLayout {
+                                        spacing: 8
+                                        MaterialSymbol {
+                                            text: categoryButton.modelData.icon
+                                            iconSize: 22
+                                            color: categoryButton.toggled ? Appearance.colors.colOnPrimary : Appearance.colors.colOnLayer0
+                                        }
+                                        StyledText {
+                                            id: categoryLabel
+                                            Layout.fillWidth: true
+                                            text: categoryButton.modelData.label
+                                            font.pixelSize: 17
+                                            font.weight: categoryButton.toggled ? Font.DemiBold : Font.Normal
+                                            color: categoryButton.toggled ? Appearance.colors.colOnPrimary : Appearance.colors.colOnLayer0
+                                            wrapMode: Text.WordWrap
+                                        }
+                                    }
                                 }
-                                StyledText {
-                                    Layout.fillWidth: true
-                                    text: row.modelData.shortcut
-                                    wrapMode: Text.WrapAnywhere
-                                    color: Appearance.colors.colPrimary
-                                    font.weight: Font.DemiBold
-                                    font.pixelSize: Appearance.font.pixelSize.small
-                                }
-                                StyledText {
-                                    Layout.fillWidth: true
-                                    visible: row.modelData.context.length > 0
-                                    text: row.modelData.context
-                                    wrapMode: Text.WordWrap
-                                    color: Appearance.colors.colOnSurfaceVariant
-                                    font.pixelSize: Appearance.font.pixelSize.smaller
-                                }
+                                ScrollBar.vertical: ScrollBar {}
                             }
                         }
-                        StyledText {
-                            anchors.centerIn: parent
-                            visible: list.count === 0 && !readBindings.running
-                            text: root.readError ? "" : "No shortcuts match. Try All or another search."
-                            width: parent.width - 24
-                            horizontalAlignment: Text.AlignHCenter
-                            wrapMode: Text.WordWrap
-                            color: Appearance.colors.colOnSurfaceVariant
+                        ColumnLayout {
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                            spacing: 10
+                            StyledText {
+                                Layout.fillWidth: true
+                                text: root.readError || (search.text.trim().length ? "Search results across every category" : root.categories.find(item => item.key === root.category)?.hint || "")
+                                font.pixelSize: 17
+                                color: Appearance.colors.colOnLayer0
+                                wrapMode: Text.WordWrap
+                            }
+                            StyledText {
+                                text: list.count + " actions · " + root.bindings.length + " configured bindings"
+                                font.pixelSize: 14
+                                color: Appearance.colors.colOnLayer0
+                                opacity: 0.75
+                            }
+                            ListView {
+                                id: list
+                                objectName: "shortcutNotes"
+                                Layout.fillWidth: true
+                                Layout.fillHeight: true
+                                clip: true
+                                spacing: 14
+                                boundsBehavior: Flickable.StopAtBounds
+                                model: Bindings.notes(root.entries, root.category, search.text)
+                                onModelChanged: positionViewAtBeginning()
+                                ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
+                                Keys.onEscapePressed: GuideState.shown = false
+                                delegate: Rectangle {
+                                    id: note
+                                    required property var modelData
+                                    property bool showAlternatives: false
+                                    width: list.width - 12
+                                    implicitHeight: content.implicitHeight + 32
+                                    radius: 14
+                                    color: Appearance.colors.colLayer1
+                                    border.width: 1
+                                    border.color: Appearance.colors.colPrimaryContainer
+                                    ColumnLayout {
+                                        id: content
+                                        anchors.left: parent.left
+                                        anchors.right: parent.right
+                                        anchors.top: parent.top
+                                        anchors.margins: 16
+                                        spacing: 10
+                                        Item {
+                                            Layout.fillWidth: true
+                                            Layout.preferredHeight: 110
+                                            ShortcutDiagram {
+                                                anchors.centerIn: parent
+                                                width: Math.min(parent.width, 340)
+                                                height: 110
+                                                kind: note.modelData.kind
+                                                direction: note.modelData.direction
+                                                symbol: note.modelData.symbol
+                                                targetWorkspace: note.modelData.workspace
+                                            }
+                                        }
+                                        StyledText {
+                                            Layout.fillWidth: true
+                                            text: note.modelData.title
+                                            wrapMode: Text.WordWrap
+                                            font.pixelSize: 21
+                                            font.weight: Font.DemiBold
+                                            color: Appearance.colors.colOnLayer0
+                                        }
+                                        Flow {
+                                            Layout.fillWidth: true
+                                            spacing: 8
+                                            Repeater {
+                                                model: note.showAlternatives ? note.modelData.alternatives : note.modelData.alternatives.slice(0, 1)
+                                                delegate: Row {
+                                                    id: alternative
+                                                    required property var modelData
+                                                    required property int index
+                                                    spacing: 5
+                                                    StyledText {
+                                                        text: "or"
+                                                        visible: alternative.index > 0
+                                                        font.pixelSize: 16
+                                                        color: Appearance.colors.colOnLayer0
+                                                        y: (parent.height - height) / 2
+                                                    }
+                                                    Repeater {
+                                                        model: alternative.modelData.keyParts
+                                                        delegate: Row {
+                                                            id: part
+                                                            required property string modelData
+                                                            required property int index
+                                                            spacing: 5
+                                                            StyledText {
+                                                                visible: part.index > 0
+                                                                text: "+"
+                                                                font.pixelSize: 17
+                                                                color: Appearance.colors.colOnLayer0
+                                                                y: (parent.height - height) / 2
+                                                            }
+                                                            Rectangle {
+                                                                height: 34
+                                                                width: keyLabel.implicitWidth + 18
+                                                                color: Appearance.colors.colLayer0
+                                                                radius: 6
+                                                                border.width: 1
+                                                                border.color: Appearance.colors.colPrimary
+                                                                StyledText {
+                                                                    id: keyLabel
+                                                                    anchors.centerIn: parent
+                                                                    text: ({Left: "←", Right: "→", Up: "↑", Down: "↓"})[part.modelData] || part.modelData
+                                                                    color: Appearance.colors.colPrimary
+                                                                    font.pixelSize: 18
+                                                                    font.weight: Font.DemiBold
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                        RippleButton {
+                                            visible: note.modelData.alternatives.length > 1
+                                            implicitHeight: visible ? 30 : 0
+                                            implicitWidth: alternativeLabel.implicitWidth + 12
+                                            onClicked: note.showAlternatives = !note.showAlternatives
+                                            contentItem: StyledText {
+                                                id: alternativeLabel
+                                                text: note.showAlternatives ? "Hide other shortcuts" : "Show " + (note.modelData.alternatives.length - 1) + " other shortcuts"
+                                                color: Appearance.colors.colPrimary
+                                                font.pixelSize: 16
+                                            }
+                                        }
+                                        StyledText {
+                                            Layout.fillWidth: true
+                                            visible: text.length > 0
+                                            text: note.modelData.detail
+                                            wrapMode: Text.WordWrap
+                                            font.pixelSize: 18
+                                            color: Appearance.colors.colOnLayer0
+                                        }
+                                        StyledText {
+                                            Layout.fillWidth: true
+                                            visible: text.length > 0
+                                            text: note.modelData.context.replace("on release", "Release the keys to activate").replace("hold to repeat", "Hold the keys to repeat").replace("hold and drag", "Hold the mouse button and drag")
+                                            wrapMode: Text.WordWrap
+                                            color: Appearance.colors.colOnLayer0
+                                            opacity: 0.8
+                                            font.pixelSize: 15
+                                        }
+                                    }
+                                }
+                                StyledText {
+                                    anchors.centerIn: parent
+                                    visible: list.count === 0 && !readBindings.running
+                                    text: root.readError ? "" : "No matching shortcuts. Try another action or choose All shortcuts."
+                                    width: parent.width - 24
+                                    horizontalAlignment: Text.AlignHCenter
+                                    wrapMode: Text.WordWrap
+                                    font.pixelSize: 18
+                                    color: Appearance.colors.colOnLayer0
+                                }
+                            }
                         }
                     }
                 }

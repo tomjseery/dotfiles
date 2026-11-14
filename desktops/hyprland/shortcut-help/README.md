@@ -1,10 +1,14 @@
 # Shortcut Guide shell module
 
-This optional module supplies the top-bar keyboard button and compact searchable
+This optional module supplies the top-bar keyboard button and searchable illustrated
 Hyprland cheat sheet. The feature installer owns its selection; the panel starts
 closed. Click the button or press Win+/ to toggle it, and Escape or a click outside
 to close it. Searching checks all categories; with no search, Essentials highlights
-common actions and All exposes every configured binding.
+common actions and All shortcuts exposes every configured binding.
+The larger, opaque panel uses a category sidebar and illustrated note cards.
+GuideBindings.js enriches the source descriptions without assigning any keys,
+groups aliases while retaining every binding ID, and searches plain-language
+explanations as well as the actual key combinations.
 
 `GuideBindings.js` formats the live `hyprctl -j binds` result. Existing source
 descriptions enrich missing runtime descriptions, while undescribed bindings stay
@@ -24,6 +28,7 @@ so custom binding definitions continue to work independently of the guide. Copy 
 | `GuideBindings.js` | `modules/ii/shortcutGuide/GuideBindings.js` |
 | `GuideState.qml` | `modules/ii/shortcutGuide/GuideState.qml` |
 | `ShortcutGuide.qml` | `modules/ii/shortcutGuide/ShortcutGuide.qml` |
+| `ShortcutDiagram.qml` | `modules/ii/shortcutGuide/ShortcutDiagram.qml` |
 | `ShortcutGuideButton.qml` | `modules/ii/bar/ShortcutGuideButton.qml` |
 
 Reconstruct without the patch and remove these feature-owned files when disabled.

@@ -65,6 +65,20 @@ def shortcut_pointer_fixture(runtime: Path) -> None:
             IpcHandler {
                 target: "guidePanelTest"
                 function outside(): void { pointerTest.mouseClick(window.contentItem, 10, 100); }
+                function category(key: string): void {
+                    const button = pointerTest.findChild(window.contentItem, "shortcutCategory_" + key);
+                    if (!button) throw new Error("Missing category button: " + key);
+                    pointerTest.mouseClick(button, button.width / 2, button.height / 2);
+                }
+                function scroll(): void {
+                    const notes = pointerTest.findChild(window.contentItem, "shortcutNotes");
+                    pointerTest.mouseWheel(notes, notes.width / 2, notes.height / 2, 0, -480);
+                }
+                function state(): string {
+                    const notes = pointerTest.findChild(window.contentItem, "shortcutNotes");
+                    return JSON.stringify({category: root.category, count: notes.count, contentY: notes.contentY,
+                        screen: window.screen?.name, width: window.width, height: window.height});
+                }
             }
 ''')
     panel.write_text(text)
@@ -109,7 +123,13 @@ def verify_shortcuts(active: dict[str, str], bin_dir: Path, output: Path, title:
     time.sleep(.3)
     subprocess.run(['grim', str(output / f'{title.lower()}-shortcut-search.png')], env=active, check=True)
     key('-k', 'Escape')
-    wait_until(lambda: ipc('visible') == 'false', 'Escape did not close Shortcut Guide')
+    try:
+        wait_until(lambda: ipc('visible') == 'false', 'Escape did not close Shortcut Guide')
+    except RuntimeError:
+        print('Guide state:', subprocess.check_output([wrapper, 'ipc', 'call', 'guidePanelTest', 'state'], env=active, text=True, timeout=5), flush=True)
+        print('Monitors:', subprocess.check_output(['hyprctl', '-j', 'monitors'], env=active, text=True), flush=True)
+        print(subprocess.check_output([wrapper, 'log', '--tail', '70', '--no-color'], env=active, text=True, timeout=5), flush=True)
+        raise
     after = json.loads(subprocess.check_output(['hyprctl', '-j', 'activewindow'], env=active))
     assert before.get('address') == after.get('address'), 'Closing guide did not restore focus'
     key('-M', 'logo', '-k', 'slash', '-m', 'logo')
@@ -118,6 +138,14 @@ def verify_shortcuts(active: dict[str, str], bin_dir: Path, output: Path, title:
     wait_until(lambda: ipc('visible') == 'false', 'Win+/ did not toggle Shortcut Guide closed')
     subprocess.run([wrapper, 'ipc', 'call', 'guideButtonTest', 'click'], env=active, check=True, timeout=5)
     wait_until(lambda: ipc('visible') == 'true', 'Dashboard button did not open Shortcut Guide')
+    subprocess.run([wrapper, 'ipc', 'call', 'guidePanelTest', 'category', 'Windows'], env=active, check=True, timeout=5)
+    def notes_state() -> dict:
+        return json.loads(subprocess.check_output([wrapper, 'ipc', 'call', 'guidePanelTest', 'state'], env=active, text=True, timeout=5))
+    state = notes_state()
+    assert state['category'] == 'Windows' and state['count'] > 0, 'Category button did not select window notes'
+    subprocess.run(['grim', str(output / f'{title.lower()}-window-notes.png')], env=active, check=True)
+    subprocess.run([wrapper, 'ipc', 'call', 'guidePanelTest', 'scroll'], env=active, check=True, timeout=5)
+    wait_until(lambda: notes_state()['contentY'] > 0, 'Illustrated notes did not scroll')
     subprocess.run([wrapper, 'ipc', 'call', 'guidePanelTest', 'outside'], env=active, check=True, timeout=5)
     wait_until(lambda: ipc('visible') == 'false', 'Outside click did not dismiss Shortcut Guide')
     print(f'PASS {title} Shortcut Guide: all {len(bindings)} bindings, search, Escape, toggle, focus, icon and outside click', flush=True)
