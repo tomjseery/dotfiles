@@ -1,6 +1,7 @@
 // Managed by dotfiles shortcut help.
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Layouts
 import Quickshell
 import qs.modules.common
 import qs.modules.common.widgets
@@ -11,18 +12,28 @@ RippleButton {
     property color contentColor: Appearance.colors.colOnLayer0
     property bool contentColorOverridden: false
     property bool vertical: false
-    implicitWidth: 30
+    implicitWidth: labelRow.implicitWidth + 20
     implicitHeight: 30
     buttonRadius: Appearance.rounding.full
-    colBackground: GuideState.shown ? Appearance.colors.colPrimaryContainer : "transparent"
+    colBackground: GuideState.shown ? Appearance.colors.colPrimaryContainer : Appearance.colors.colLayer1
     colBackgroundHover: Appearance.colors.colLayer1Hover
     onClicked: GuideState.toggle(root.QsWindow.window?.screen)
 
-    MaterialSymbol {
+    RowLayout {
+        id: labelRow
         anchors.centerIn: parent
-        text: "keyboard"
-        iconSize: 20
-        color: root.contentColor
+        spacing: 5
+        MaterialSymbol {
+            text: "keyboard"
+            iconSize: 18
+            color: root.contentColor
+        }
+        StyledText {
+            text: "Shortcuts"
+            color: root.contentColor
+            font.pixelSize: Appearance.font.pixelSize.normal
+            font.weight: Font.Medium
+        }
     }
     ToolTip.visible: hovered
     ToolTip.delay: 350

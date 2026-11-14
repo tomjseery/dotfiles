@@ -108,7 +108,7 @@ apps. Startup uses whichever theme you selected last.
 | Workspace / send window | Win+1–9 / Win+Alt+1–9 |
 | Floating / fullscreen / maximise | Win+Alt+Space / Win+F / Win+D |
 | Close / lock / session menu | Win+Q / Win+L / Ctrl+Alt+Delete |
-| Shortcut Guide (optional) | Win+/ or the top-bar keyboard icon |
+| Shortcut Guide (optional) | Win+/ or the top-bar Shortcuts button |
 
 Enable the optional guide through the root [`config.json`](../../config.json);
 see [Help & shortcuts](../../components/shortcut-help/README.md) for installation

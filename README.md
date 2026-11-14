@@ -61,7 +61,7 @@ existing locations; this repository is not a complete artwork backup.
 
 ## Help & shortcuts
 
-The optional Hyprland **Shortcut Guide** opens from a small keyboard icon in the
+The optional Hyprland **Shortcut Guide** opens from a labelled **Shortcuts** button in the
 bar or **Win+/**. Search actions or keys; Escape closes it. Enable it through
 [`config.json`](config.json) at the repository root, then apply that profile.
 See [configuration and installation](components/shortcut-help/README.md).
