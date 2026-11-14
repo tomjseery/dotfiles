@@ -45,7 +45,85 @@ def stop_owned(home):
             pass
 
 
-def main(output):
+def shortcut_pointer_fixture(runtime: Path) -> None:
+    """Inject Qt pointer events only into this disposable shell's own items."""
+    shell = runtime / 'config/quickshell/ii'
+    button = shell / 'modules/ii/bar/ShortcutGuideButton.qml'
+    text = button.read_text().replace('import QtQuick\n', 'import QtQuick\nimport QtTest\nimport Quickshell.Io\n')
+    text = text.replace('    id: root\n', '''    id: root
+    TestCase { id: pointerTest; name: "GuideButton"; when: false }
+    IpcHandler {
+        target: "guideButtonTest"
+        function click(): void { pointerTest.mouseClick(root, root.width / 2, root.height / 2); }
+    }
+''')
+    button.write_text(text)
+    panel = shell / 'modules/ii/shortcutGuide/ShortcutGuide.qml'
+    text = panel.read_text().replace('import QtQuick\n', 'import QtQuick\nimport QtTest\n')
+    text = text.replace('            id: window\n', '''            id: window
+            TestCase { id: pointerTest; name: "GuidePanel"; when: false }
+            IpcHandler {
+                target: "guidePanelTest"
+                function outside(): void { pointerTest.mouseClick(window.contentItem, 10, 100); }
+            }
+''')
+    panel.write_text(text)
+
+
+def verify_shortcuts(active: dict[str, str], bin_dir: Path, output: Path, title: str) -> None:
+    wrapper = str(bin_dir / 'end4-pc-trial')
+    def ipc(method: str) -> str:
+        return subprocess.check_output([wrapper, 'ipc', 'call', 'cheatsheet', method],
+                                       env=active, text=True, timeout=5).strip()
+    wtype = os.environ.get('DOTFILES_WTYPE') or shutil.which('wtype')
+    if not wtype:
+        raise RuntimeError('Shortcut native verification requires wtype (or DOTFILES_WTYPE)')
+    def key(*arguments: str) -> None:
+        padding = []
+        if arguments == ('-M', 'logo', '-k', 'slash', '-m', 'logo'):
+            # wtype assigns synthetic evdev codes sequentially. Reserve codes
+            # 1–52 using release-only events before assigning slash to its
+            # real physical code 53; no unrelated key is pressed.
+            for symbol in [*[f'F{i}' for i in range(1, 36)], *'abcdefghijklmnopq']:
+                padding += ['-p', symbol]
+        subprocess.run([wtype, *padding, *arguments], env=active, check=True)
+    before = json.loads(subprocess.check_output(['hyprctl', '-j', 'activewindow'], env=active))
+    assert ipc('visible') == 'false', 'Guide must start hidden'
+    key('-M', 'logo', '-k', 'slash', '-m', 'logo')
+    try:
+        wait_until(lambda: ipc('visible') == 'true', 'Win+/ did not open Shortcut Guide', timeout=5)
+    except RuntimeError:
+        print('Global shortcuts:', subprocess.check_output(['hyprctl', 'globalshortcuts'], env=active, text=True), flush=True)
+        print('Guide binds:', [bind for bind in json.loads(subprocess.check_output(['hyprctl', '-j', 'binds'], env=active)) if bind.get('key', '').lower() == 'slash'], flush=True)
+        print('IPC open:', ipc('open'), 'visible:', ipc('visible'), flush=True)
+        time.sleep(.5)
+        subprocess.run(['grim', str(output / 'shortcut-failure.png')], env=active, check=True)
+        print(subprocess.check_output([wrapper, 'log', '--tail', '100', '--no-color'], env=active, text=True), flush=True)
+        raise
+    bindings = json.loads(subprocess.check_output(['hyprctl', '-j', 'binds'], env=active))
+    wait_until(lambda: int(ipc('count')) == len(bindings), 'Guide did not enumerate every binding')
+    assert all(binding.get('description') for binding in bindings), 'Configured binding lacks description'
+    time.sleep(.5)
+    subprocess.run(['grim', str(output / f'{title.lower()}-shortcut-guide.png')], env=active, check=True)
+    key('screenshot')
+    time.sleep(.3)
+    subprocess.run(['grim', str(output / f'{title.lower()}-shortcut-search.png')], env=active, check=True)
+    key('-k', 'Escape')
+    wait_until(lambda: ipc('visible') == 'false', 'Escape did not close Shortcut Guide')
+    after = json.loads(subprocess.check_output(['hyprctl', '-j', 'activewindow'], env=active))
+    assert before.get('address') == after.get('address'), 'Closing guide did not restore focus'
+    key('-M', 'logo', '-k', 'slash', '-m', 'logo')
+    wait_until(lambda: ipc('visible') == 'true', 'Shortcut Guide did not reopen')
+    key('-M', 'logo', '-k', 'slash', '-m', 'logo')
+    wait_until(lambda: ipc('visible') == 'false', 'Win+/ did not toggle Shortcut Guide closed')
+    subprocess.run([wrapper, 'ipc', 'call', 'guideButtonTest', 'click'], env=active, check=True, timeout=5)
+    wait_until(lambda: ipc('visible') == 'true', 'Dashboard button did not open Shortcut Guide')
+    subprocess.run([wrapper, 'ipc', 'call', 'guidePanelTest', 'outside'], env=active, check=True, timeout=5)
+    wait_until(lambda: ipc('visible') == 'false', 'Outside click did not dismiss Shortcut Guide')
+    print(f'PASS {title} Shortcut Guide: all {len(bindings)} bindings, search, Escape, toggle, focus, icon and outside click', flush=True)
+
+
+def main(output, shortcut_guide=False):
     real_home = Path.home()
     live = real_home / prepare.RUNTIME
     live_config = live / 'config/illogical-impulse/config.json'
@@ -58,7 +136,9 @@ def main(output):
     with tempfile.TemporaryDirectory(prefix='dotfiles-hyprland-preview-') as directory:
         home = Path(directory)
         runtime = home / prepare.RUNTIME
-        prepare.reconstruct(runtime, home, caches)
+        prepare.reconstruct(runtime, home, caches, ('--hyprland', 'on') if shortcut_guide else ())
+        if shortcut_guide:
+            shortcut_pointer_fixture(runtime)
         subprocess.run(['python3', str(prepare.REPO / 'themes/shared/icons/apply.py')],
                        env=dict(os.environ, HOME=str(home)), check=True)
         # Share only immutable artwork/dependencies, not state or credentials.
@@ -178,7 +258,7 @@ def main(output):
                     assert actual['appearance']['palette']['namedScheme'] == slug + '_anime'
                     colors = json.loads((runtime / 'state/quickshell/user/generated/colors.json').read_text())
                     assert colors['surface'].lower() == ('#24262e' if slug == 'charcoal' else '#0c1220')
-                    errors = subprocess.check_output(['hyprctl', 'configerrors'], env=active, text=True).strip()
+                    errors = subprocess.check_output(['hyprctl', 'configerrors'], env=active, text=True, timeout=5).strip()
                     assert errors in ['', 'ok'], errors
                     subprocess.run(['grim', str(output / f'{slug}-desktop.png')], env=active, check=True)
                     terminal = subprocess.Popen([str(bin_dir / 'end4-pc-terminal'), '--', 'bash', '--noprofile',
@@ -192,6 +272,8 @@ def main(output):
                                        env=active, check=True, stdout=subprocess.DEVNULL)
                     time.sleep(.5)
                     subprocess.run(['grim', str(output / f'{slug}-terminal.png')], env=active, check=True)
+                    if shortcut_guide:
+                        verify_shortcuts(active, bin_dir, output, title)
                     print(f'PASS full Hyprland startup retained {title}', flush=True)
                     if attempt == 1:
                         select('Blue')
@@ -210,11 +292,13 @@ def main(output):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, default=Path('/tmp/dotfiles-hyprland-gallery'))
+    parser.add_argument('--shortcut-guide', action='store_true')
     args = parser.parse_args()
     if os.environ.get('DOTFILES_PREVIEW_DBUS') != '1':
         # Self-isolate even when called without the documented D-Bus wrapper.
         child_env = dict(os.environ, DOTFILES_PREVIEW_DBUS='1')
         raise SystemExit(subprocess.call(['dbus-run-session', '--', sys.executable,
-                         str(Path(__file__).resolve()), '--output', str(args.output.resolve())],
+                         str(Path(__file__).resolve()), '--output', str(args.output.resolve()),
+                         *(['--shortcut-guide'] if args.shortcut_guide else [])],
                          env=child_env))
-    main(args.output.resolve())
+    main(args.output.resolve(), args.shortcut_guide)

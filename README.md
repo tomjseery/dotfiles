@@ -59,6 +59,13 @@ remains outside Git. Large upstream downloads stay outside Git.
 Wallpapers and external themes referenced by this profile remain in their
 existing locations; this repository is not a complete artwork backup.
 
+## Help & shortcuts
+
+The optional Hyprland **Shortcut Guide** opens from a small keyboard icon in the
+bar or **Win+/**. Search actions or keys; Escape closes it. Enable it through
+[`config.json`](config.json) at the repository root, then apply that profile.
+See [configuration and installation](components/shortcut-help/README.md).
+
 ## Install one part
 
 Run from this repository as your desktop user. Root stages use `pkexec` to
@@ -74,6 +81,7 @@ open the graphical administrator prompt.
 | `./install/icons.sh` | Shared Papirus-Dark icons for KDE and Hyprland; [details](themes/shared/icons/README.md) |
 | `./install/hyprland-packages.sh` | Hyprland desktop dependencies via graphical approval |
 | `./install/hyprland.sh` | Shared Hyprland setup and Blue/Charcoal presets |
+| `./install/shortcut-help.sh --features ./config.json` | Apply optional Help & shortcuts choices |
 | `./install/kde.sh` | KDE shortcuts, keyboard and personal KConfig settings |
 | `./install/kde.sh --system` | Existing SDDM/Wayland login setup |
 | `./install/theme.sh` | Saved appearance, then reassert core settings |

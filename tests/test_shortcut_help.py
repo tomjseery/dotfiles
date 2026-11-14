@@ -1,0 +1,117 @@
+"""Behaviour checks for optional shortcut help, using disposable user homes."""
+
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+INSTALL = ROOT / "components/shortcut-help/install.py"
+
+
+def invoke(home: Path, *arguments: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [sys.executable, "-B", str(INSTALL), "--home", str(home), *arguments],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+
+def snapshot(home: Path) -> dict[Path, bytes]:
+    return {
+        path.relative_to(home): path.read_bytes()
+        for path in home.rglob("*")
+        if path.is_file()
+    }
+
+
+def test_missing_choices_are_off_without_creating_user_files(tmp_path: Path) -> None:
+    result = invoke(tmp_path, "--print-selection")
+    assert result.returncode == 0, result.stderr
+    assert json.loads(result.stdout) == json.loads(
+        (ROOT / "config.json").read_text(encoding="utf-8")
+    )
+    assert snapshot(tmp_path) == {}
+
+
+@pytest.mark.parametrize(
+    "document",
+    [
+        {"schema_version": 2},
+        {"schema_version": True},
+        {"schema_version": 1, "features": {"shortcut_guide": "false"}},
+        {"schema_version": 1, "features": {"shortcut_guide": None}},
+        {"schema_version": 1, "features": {"unknown": False}},
+        {"schema_version": 1, "features": {"typo": True}},
+    ],
+)
+def test_invalid_choices_refused_before_writes(
+    tmp_path: Path, document: dict[str, object]
+) -> None:
+    profile = tmp_path / "profile.json"
+    profile.write_text(json.dumps(document), encoding="utf-8")
+    before = snapshot(tmp_path)
+    result = invoke(tmp_path, "--features", str(profile), "--apply", "selection")
+    assert result.returncode != 0
+    assert snapshot(tmp_path) == before
+
+
+@pytest.fixture(scope="module")
+def reconstructed(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    path = tmp_path_factory.mktemp("shortcut-reconstruction")
+    caches = {
+        "base": Path.home() / ".cache/dotfiles/end-4",
+        "shell": Path.home() / ".cache/dotfiles/end4-pC",
+    }
+    if not all((cache / ".git").is_dir() for cache in caches.values()):
+        pytest.skip("Pinned upstream caches unavailable")
+    code = (
+        "import runpy; from pathlib import Path, PosixPath; module=runpy.run_path("
+        + repr(str(ROOT / "desktops/hyprland/prepare.py"))
+        + "); module['reconstruct'](Path("
+        + repr(str(path / "runtime"))
+        + "),Path("
+        + repr(str(path / "home"))
+        + "),"
+        + repr(caches)
+        + ")"
+    )
+    result = subprocess.run(
+        [sys.executable, "-B", "-c", code], check=False, capture_output=True, text=True
+    )
+    assert result.returncode == 0, result.stderr
+    return path / "runtime"
+
+
+def test_hyprland_enable_disable_and_dry_run_preserve_user_state(
+    tmp_path: Path, reconstructed: Path
+) -> None:
+    runtime = tmp_path / ".local/share/dotfiles/end4-pc-trial"
+    shutil.copytree(reconstructed, runtime, symlinks=True)
+    cfg = runtime / "config/illogical-impulse/config.json"
+    cfg.write_text('{"my_custom_preference":true}', encoding="utf-8")
+    original = cfg.read_bytes()
+    before = snapshot(tmp_path)
+    preview = invoke(tmp_path, "--apply", "hyprland", "--hyprland", "on", "--dry-run")
+    assert preview.returncode == 0, preview.stderr
+    assert snapshot(tmp_path) == before
+    enabled = invoke(tmp_path, "--apply", "hyprland", "--hyprland", "on")
+    assert enabled.returncode == 0, enabled.stderr
+    shell = runtime / "config/quickshell/ii"
+    assert (shell / "modules/ii/shortcutGuide/ShortcutGuide.qml").is_file()
+    assert "ShortcutGuide {}" in (shell / "shell.qml").read_text(encoding="utf-8")
+    keybinds = runtime / "config/hypr/hyprland/keybinds.lua"
+    assert "quickshell:cheatsheetToggle" in keybinds.read_text(encoding="utf-8")
+    stable = snapshot(tmp_path)
+    assert invoke(tmp_path, "--apply", "hyprland").returncode == 0
+    assert snapshot(tmp_path) == stable
+    disabled = invoke(tmp_path, "--apply", "hyprland", "--hyprland", "off")
+    assert disabled.returncode == 0, disabled.stderr
+    assert "ShortcutGuide {}" not in (shell / "shell.qml").read_text(encoding="utf-8")
+    assert not (shell / "modules/ii/shortcutGuide/ShortcutGuide.qml").exists()
+    assert "quickshell:cheatsheetToggle" not in keybinds.read_text(encoding="utf-8")
+    assert cfg.read_bytes() == original

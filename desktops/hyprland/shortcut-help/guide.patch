@@ -1,0 +1,27 @@
+--- a/shell.qml
++++ b/shell.qml
+@@ -13,11 +13,13 @@
+ import Quickshell
+ import Quickshell.Io
+ import Quickshell.Hyprland
++import qs.modules.ii.shortcutGuide
+ 
+ ShellRoot {
+     id: root
+ 
+     ReloadPopup {}
++    ShortcutGuide {}
+ 
+     Process {
+         id: autostartProc
+--- a/modules/ii/bar/BarContent.qml
++++ b/modules/ii/bar/BarContent.qml
+@@ -43,7 +43,7 @@
+ 
+     readonly property var effectiveLeftLayout:   filterLayout(Config.options.bar.layouts.leftLayout)
+     readonly property var effectiveMiddleLayout: filterLayout(Config.options.bar.layouts.middleLayout)
+-    readonly property var effectiveRightLayout:  filterLayout(Config.options.bar.layouts.rightLayout)
++    readonly property var effectiveRightLayout:  filterLayout(Config.options.bar.layouts.rightLayout).filter(name => name !== "shortcutGuideButton").concat(["shortcutGuideButton"])
+ 
+     function getWidgetUrl(name) {
+         if (!name) return "";

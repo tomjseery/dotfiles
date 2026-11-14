@@ -108,7 +108,11 @@ apps. Startup uses whichever theme you selected last.
 | Workspace / send window | Win+1–9 / Win+Alt+1–9 |
 | Floating / fullscreen / maximise | Win+Alt+Space / Win+F / Win+D |
 | Close / lock / session menu | Win+Q / Win+L / Ctrl+Alt+Delete |
-| Shortcut reference | Win+/ |
+| Shortcut Guide (optional) | Win+/ or the top-bar keyboard icon |
+
+Enable the optional guide through the root [`config.json`](../../config.json);
+see [Help & shortcuts](../../components/shortcut-help/README.md) for installation
+and toggle options. It stays hidden until opened.
 
 ## Recovery and checks
 

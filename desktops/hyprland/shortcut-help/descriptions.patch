@@ -1,0 +1,161 @@
+--- a/hypr/hyprland/keybinds.lua
++++ b/hypr/hyprland/keybinds.lua
+@@ -15,4 +15,4 @@
+-hl.bind("SUPER + SUPER_R", searchToggle, { release = true })
+-
+-hl.bind("SUPER_L", hl.dsp.global("quickshell:workspaceNumber"), { ignore_mods = true, transparent = true })
+-hl.bind("SUPER_R", hl.dsp.global("quickshell:workspaceNumber"), { ignore_mods = true, transparent = true })
++hl.bind("SUPER + SUPER_R", searchToggle, { release = true, description = "Shell: Toggle search" })
++
++hl.bind("SUPER_L", hl.dsp.global("quickshell:workspaceNumber"), { ignore_mods = true, transparent = true, description = "Workspace: Show workspace numbers while holding Win" })
++hl.bind("SUPER_R", hl.dsp.global("quickshell:workspaceNumber"), { ignore_mods = true, transparent = true, description = "Workspace: Show workspace numbers while holding Win" })
+@@ -20 +20 @@
+-    { ignore_mods = true, transparent = true, release = true })
++    { ignore_mods = true, transparent = true, release = true, description = "Workspace: Hide workspace number hints" })
+@@ -22 +22 @@
+-    { ignore_mods = true, transparent = true, release = true })
++    { ignore_mods = true, transparent = true, release = true, description = "Workspace: Hide workspace number hints" })
+@@ -24,2 +24,2 @@
+-hl.bind("SUPER + V", hl.dsp.global("quickshell:overviewClipboardToggle"))
+-hl.bind("SUPER + Period", hl.dsp.global("quickshell:overviewEmojiToggle"))
++hl.bind("SUPER + V", hl.dsp.global("quickshell:overviewClipboardToggle"), { description = "Shell: Toggle clipboard history" })
++hl.bind("SUPER + Period", hl.dsp.global("quickshell:overviewEmojiToggle"), { description = "Shell: Toggle emoji picker" })
+@@ -27,3 +27,3 @@
+-hl.bind("SUPER + ALT + A", hl.dsp.global("quickshell:sidebarLeftToggleDetach"))
+-hl.bind("SUPER + B", hl.dsp.global("quickshell:sidebarLeftToggle"))
+-hl.bind("SUPER + O", hl.dsp.global("quickshell:sidebarLeftToggle"))
++hl.bind("SUPER + ALT + A", hl.dsp.global("quickshell:sidebarLeftToggleDetach"), { description = "Shell: Toggle detached left sidebar" })
++hl.bind("SUPER + B", hl.dsp.global("quickshell:sidebarLeftToggle"), { description = "Shell: Toggle left sidebar" })
++hl.bind("SUPER + O", hl.dsp.global("quickshell:sidebarLeftToggle"), { description = "Shell: Toggle left sidebar" })
+@@ -37 +37 @@
+-hl.bind("SHIFT + SUPER + ALT + Slash", hl.dsp.exec_cmd("$HOME/.local/bin/end4-pc-trial -p $HOME/.local/share/dotfiles/end4-pc-trial/config/quickshell/$qsConfig/welcome.qml"))
++hl.bind("SHIFT + SUPER + ALT + Slash", hl.dsp.exec_cmd("$HOME/.local/bin/end4-pc-trial -p $HOME/.local/share/dotfiles/end4-pc-trial/config/quickshell/$qsConfig/welcome.qml"), { description = "Shell: Open desktop welcome guide" })
+@@ -40 +40 @@
+-    { locked = true, repeating = true })
++    { locked = true, repeating = true, description = "Screen: Increase brightness" })
+@@ -42 +42 @@
+-    { locked = true, repeating = true })
++    { locked = true, repeating = true, description = "Screen: Decrease brightness" })
+@@ -44 +44 @@
+-    { locked = true, repeating = true })
++    { locked = true, repeating = true, description = "Media: Raise volume" })
+@@ -46 +46 @@
+-    { locked = true, repeating = true })
++    { locked = true, repeating = true, description = "Media: Lower volume" })
+@@ -54 +54 @@
+-hl.bind("CTRL + SUPER + T", hl.dsp.exec_cmd(qsIsAlive .. " || " .. qsScripts .. "/colors/switchwall.sh"))
++hl.bind("CTRL + SUPER + T", hl.dsp.exec_cmd(qsIsAlive .. " || " .. qsScripts .. "/colors/switchwall.sh"), { description = "Shell: Open wallpaper picker (fallback)" })
+@@ -69 +69 @@
+-    hl.dsp.exec_cmd(qsIsAlive .. " || pidof slurp || hyprshot --freeze --clipboard-only --mode region --silent"))
++    hl.dsp.exec_cmd(qsIsAlive .. " || pidof slurp || hyprshot --freeze --clipboard-only --mode region --silent"), { description = "Utilities: Screen snip (fallback)" })
+@@ -71 +71 @@
+-hl.bind("SUPER + SHIFT + A", hl.dsp.exec_cmd(qsIsAlive .. " || pidof slurp || " .. hyprScripts .. "/snip_to_search.sh"))
++hl.bind("SUPER + SHIFT + A", hl.dsp.exec_cmd(qsIsAlive .. " || pidof slurp || " .. hyprScripts .. "/snip_to_search.sh"), { description = "Utilities: Search a screen region with Google Lens (fallback)" })
+@@ -80 +80 @@
+-))
++), { description = "Utilities: Copy recognized text from a screen region (fallback)" })
+@@ -87,4 +87,4 @@
+-hl.bind("SUPER + SHIFT + R", hl.dsp.exec_cmd(qsIsAlive .. " || " .. qsScripts .. "/videos/record.sh"), { locked = true })
+-hl.bind("SUPER + ALT + R", hl.dsp.global("quickshell:regionRecord"), { locked = true })
+-hl.bind("SUPER + ALT + R", hl.dsp.exec_cmd(qsIsAlive .. " || " .. qsScripts .. "/videos/record.sh"), { locked = true })
+-hl.bind("CTRL + ALT + R", hl.dsp.exec_cmd(qsScripts .. "/videos/record.sh --fullscreen"), { locked = true })
++hl.bind("SUPER + SHIFT + R", hl.dsp.exec_cmd(qsIsAlive .. " || " .. qsScripts .. "/videos/record.sh"), { locked = true, description = "Utilities: Record region without sound (fallback)" })
++hl.bind("SUPER + ALT + R", hl.dsp.global("quickshell:regionRecord"), { locked = true, description = "Utilities: Record region without sound" })
++hl.bind("SUPER + ALT + R", hl.dsp.exec_cmd(qsIsAlive .. " || " .. qsScripts .. "/videos/record.sh"), { locked = true, description = "Utilities: Record region without sound" })
++hl.bind("CTRL + ALT + R", hl.dsp.exec_cmd(qsScripts .. "/videos/record.sh --fullscreen"), { locked = true, description = "Utilities: Record full screen without sound" })
+@@ -101 +101 @@
+-hl.bind("CTRL + Print", hl.dsp.exec_cmd(grimhyprctl .. " - | wl-copy"), { locked = true, non_consuming = true })
++hl.bind("CTRL + Print", hl.dsp.exec_cmd(grimhyprctl .. " - | wl-copy"), { locked = true, non_consuming = true, description = "Utilities: Copy full-screen screenshot to clipboard" })
+@@ -123,2 +123,2 @@
+-hl.bind("SUPER + code:82", function() zoomfunction(-0.3) end, { repeating = true })
+-hl.bind("SUPER + code:86", function() zoomfunction(0.3) end, { repeating = true })
++hl.bind("SUPER + code:82", function() zoomfunction(-0.3) end, { repeating = true, description = "Screen: Zoom out with keypad minus" })
++hl.bind("SUPER + code:86", function() zoomfunction(0.3) end, { repeating = true, description = "Screen: Zoom in with keypad plus" })
+@@ -130,4 +130,4 @@
+-hl.bind("XF86AudioNext", hl.dsp.exec_cmd(mediaNextCommand), { locked = true })
+-hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+-hl.bind("SUPER + SHIFT + ALT + mouse:275", hl.dsp.exec_cmd("playerctl previous"))
+-hl.bind("SUPER + SHIFT + ALT + mouse:276", hl.dsp.exec_cmd(mediaNextCommand))
++hl.bind("XF86AudioNext", hl.dsp.exec_cmd(mediaNextCommand), { locked = true, description = "Media: Next track" })
++hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true, description = "Media: Previous track" })
++hl.bind("SUPER + SHIFT + ALT + mouse:275", hl.dsp.exec_cmd("playerctl previous"), { description = "Media: Previous track" })
++hl.bind("SUPER + SHIFT + ALT + mouse:276", hl.dsp.exec_cmd(mediaNextCommand), { description = "Media: Next track" })
+@@ -138,3 +138,3 @@
+-hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+-hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+-hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_SINK@ toggle"), { locked = true })
++hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true, description = "Media: Play or pause media" })
++hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true, description = "Media: Play or pause media" })
++hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_SINK@ toggle"), { locked = true, description = "Media: Toggle speaker mute" })
+@@ -143,2 +143,2 @@
+-hl.bind("ALT + XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_SOURCE@ toggle"), { locked = true })
+-hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_SOURCE@ toggle"), { locked = true })
++hl.bind("ALT + XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_SOURCE@ toggle"), { locked = true, description = "Media: Toggle microphone mute" })
++hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_SOURCE@ toggle"), { locked = true, description = "Media: Toggle microphone mute" })
+@@ -152 +152 @@
+-hl.bind("SUPER + mouse:274", hl.dsp.window.drag(), { mouse = true })
++hl.bind("SUPER + mouse:274", hl.dsp.window.drag(), { mouse = true, description = "Window: Move by dragging the middle mouse button" })
+@@ -164 +164 @@
+-    hl.bind("SUPER + " .. arrowkey[i], hl.dsp.focus({ direction = focusdir[i] }))
++    hl.bind("SUPER + " .. arrowkey[i], hl.dsp.focus({ direction = focusdir[i] }), { description = "Window: Focus " .. (i == 1 and "left" or "right") })
+@@ -179 +179 @@
+-    { non_consuming = true })
++    { non_consuming = true, description = "Window: Explain Win+Q close shortcut (Alt+F4 passes through to VMs)" })
+@@ -185,2 +185,2 @@
+-hl.bind("SUPER + Semicolon", hl.dsp.layout("splitratio -0.1"), { repeating = true })
+-hl.bind("SUPER + Apostrophe", hl.dsp.layout("splitratio +0.1"), { repeating = true })
++hl.bind("SUPER + Semicolon", hl.dsp.layout("splitratio -0.1"), { repeating = true, description = "Window: Decrease split ratio" })
++hl.bind("SUPER + Apostrophe", hl.dsp.layout("splitratio +0.1"), { repeating = true, description = "Window: Increase split ratio" })
+@@ -215 +215 @@
+-    end)
++    end, { description = "Window: Send to workspace " .. i .. " (keypad)" })
+@@ -223 +223 @@
+-    hl.bind(keycombos[i], hl.dsp.window.move({ workspace = prefix[i] .. "1" }))
++    hl.bind(keycombos[i], hl.dsp.window.move({ workspace = prefix[i] .. "1" }), { description = "Window: Send to workspace " .. (prefix[i] == "r-" and "left" or "right") })
+@@ -237 +237 @@
+-    hl.bind(keycombos[i], hl.dsp.window.move({ workspace = prefix[i] .. "1" })) -- # [hidden]
++    hl.bind(keycombos[i], hl.dsp.window.move({ workspace = prefix[i] .. "1" }), { description = "Window: Send to workspace " .. (prefix[i] == "r-" and "left" or "right") }) -- # [hidden]
+@@ -242 +242 @@
+-hl.bind("CTRL + SUPER + S", hl.dsp.workspace.toggle_special("special"))
++hl.bind("CTRL + SUPER + S", hl.dsp.workspace.toggle_special("special"), { description = "Workspace: Toggle scratchpad" })
+@@ -257 +257 @@
+-    end)
++    end, { description = "Workspace: Focus " .. i .. " (physical number row)" })
+@@ -264 +264 @@
+-    end)
++    end, { description = "Workspace: Focus " .. i .. " (keypad)" })
+@@ -278 +278 @@
+-    hl.bind("CTRL + SUPER + ALT + " .. keys[i], hl.dsp.focus({ workspace = prefix[i] .. "1" }))
++    hl.bind("CTRL + SUPER + ALT + " .. keys[i], hl.dsp.focus({ workspace = prefix[i] .. "1" }), { description = "Workspace: Focus occupied workspace " .. (i == 1 and "left" or "right") })
+@@ -285 +285 @@
+-    hl.bind(keycombos[i], hl.dsp.focus({ workspace = prefix[i] .. "1" }))
++    hl.bind(keycombos[i], hl.dsp.focus({ workspace = prefix[i] .. "1" }), { description = "Workspace: Focus " .. (prefix[i]:find("-", 1, true) and "previous" or "next") })
+@@ -292 +292 @@
+-    hl.bind(keycombos[i], hl.dsp.focus({ workspace = prefix[i] .. "1" }))
++    hl.bind(keycombos[i], hl.dsp.focus({ workspace = prefix[i] .. "1" }), { description = "Workspace: Focus " .. (prefix[i]:find("-", 1, true) and "previous" or "next") })
+@@ -296 +296 @@
+-hl.bind("SUPER + mouse:275", hl.dsp.workspace.toggle_special("special"))
++hl.bind("SUPER + mouse:275", hl.dsp.workspace.toggle_special("special"), { description = "Workspace: Toggle scratchpad" })
+@@ -300 +300 @@
+-    hl.bind("CTRL + SUPER + " .. key[i], hl.dsp.focus({ workspace = prefix[i] }))
++    hl.bind("CTRL + SUPER + " .. key[i], hl.dsp.focus({ workspace = prefix[i] }), { description = "Workspace: Focus relative workspace " .. prefix[i] })
+@@ -316 +316 @@
+-    end, { submap_universal = true })
++    end, { submap_universal = true, description = "Desktop: Toggle virtual-machine mode (pass desktop shortcuts to the VM)" })
+@@ -325 +325 @@
+-) -- # [hidden]
++, { description = "Desktop: Test rich notification with image" }) -- # [hidden]
+@@ -329 +329 @@
+-)                                                                                                        -- # [hidden]
++, { description = "Desktop: Test notification with random image" })                                                                                                        -- # [hidden]
+@@ -331 +331 @@
+-    hl.dsp.exec_cmd("notify-send 'Urgent notification' 'Ah hell no' -u critical -a 'Hyprland keybind'")) -- # [hidden]
++    hl.dsp.exec_cmd("notify-send 'Urgent notification' 'Ah hell no' -u critical -a 'Hyprland keybind'"), { description = "Desktop: Test urgent notification" }) -- # [hidden]
+@@ -345,2 +345,2 @@
+-hl.bind("SUPER + T", hl.dsp.exec_cmd(terminal))
+-hl.bind("CTRL + ALT + T", hl.dsp.exec_cmd(terminal))
++hl.bind("SUPER + T", hl.dsp.exec_cmd(terminal), { description = "App: Terminal" })
++hl.bind("CTRL + ALT + T", hl.dsp.exec_cmd(terminal), { description = "App: Terminal" })
+@@ -358 +358 @@
+-hl.bind("CTRL + SUPER + Backslash", hl.dsp.window.resize({ x = 640, y = 480, "exact" }))
++hl.bind("CTRL + SUPER + Backslash", hl.dsp.window.resize({ x = 640, y = 480, "exact" }), { description = "Window: Resize to exactly 640 by 480" })

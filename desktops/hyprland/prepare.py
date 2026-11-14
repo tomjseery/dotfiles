@@ -35,7 +35,13 @@ def archive(cache, revision, target, paths=()):
             tar.extractall(target, filter='data')
 
 
-def reconstruct(target, home, caches):
+def shortcut_help(home: Path, *arguments: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(['python3', '-B', str(REPO / 'components/shortcut-help/install.py'),
+                           '--home', str(home), *arguments], check=True,
+                          capture_output=True, text=True)
+
+
+def reconstruct(target: Path, home: Path, caches: dict[str, Path], feature_args: tuple[str, ...] | list[str] = ()) -> None:
     """Pure build: no downloads, user configuration writes or desktop actions."""
     config = target / 'config'
     with tempfile.TemporaryDirectory() as temp:
@@ -71,6 +77,7 @@ def reconstruct(target, home, caches):
     seed['appearance']['icons'] = {'theme': icons, 'followScheme': False, 'dynamicColor': False}
     (impulse / 'config.json').write_text(json.dumps(seed, indent=2) + '\n')
     render_tree(target, home)
+    shortcut_help(home, '--stage-runtime', str(target), *feature_args)
 
 
 def fetch_sources(home):
@@ -160,7 +167,7 @@ def generate_palette(runtime, home):
                    env=env, check=True)
 
 
-def install(home, adopt_trial=False):
+def install(home: Path, adopt_trial: bool = False, feature_args: tuple[str, ...] | list[str] = ()) -> None:
     runtime = home / RUNTIME
     marker = runtime / '.dotfiles-managed'
     loader = home / '.config/hypr/hyprland.lua'
@@ -168,15 +175,18 @@ def install(home, adopt_trial=False):
         raise RuntimeError('Existing trial: use --adopt-trial to back up and adopt it.')
     if loader.exists() and 'dotfiles/end4-pc-trial/config/hypr/' not in loader.read_text():
         raise RuntimeError(f'Refusing unrelated Hyprland startup: {loader}')
+    # Validate before downloads, backups or configuration writes.
+    shortcut_help(home, '--print-selection', *feature_args)
     stamp = fingerprint()
     if marker.exists() and marker.read_text().strip() == stamp:
+        shortcut_help(home, '--apply', 'hyprland', *feature_args)
         print('Hyprland configuration already installed; saved theme/preferences preserved.')
         return
     caches = fetch_sources(home)
     runtime.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='.hyprland-build-', dir=runtime.parent) as temp:
         build = Path(temp)
-        reconstruct(build, home, caches)
+        reconstruct(build, home, caches, feature_args)
         fetch_assets(build, runtime)
         # Mutable settings and selected theme belong to the running shell, never Git.
         current = runtime / 'config/illogical-impulse/config.json'
@@ -230,6 +240,7 @@ def install(home, adopt_trial=False):
                    env=dict(os.environ, HOME=str(home)), check=True)
     generate_palette(runtime, home)
     marker.write_text(stamp + '\n')
+    shortcut_help(home, '--apply', 'hyprland', *feature_args)
     print('Hyprland saved and installed. Existing theme/state retained; no session restarted.')
 
 
@@ -238,10 +249,21 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--adopt-trial', action='store_true')
     parser.add_argument('--dry-run', action='store_true')
+    guides = parser.add_mutually_exclusive_group()
+    guides.add_argument('--shortcut-guide', action='store_true')
+    guides.add_argument('--no-shortcut-guide', action='store_true')
+    parser.add_argument('--features', type=Path)
     args = parser.parse_args()
+    feature_args = []
+    if args.shortcut_guide or args.no_shortcut_guide:
+        feature_args += ['--hyprland', 'on' if args.shortcut_guide else 'off']
+    if args.features:
+        feature_args += ['--features', str(args.features)]
+    selection = shortcut_help(Path.home(), '--print-selection', *feature_args)
     if args.dry_run:
         print('Would reconstruct pinned end-4/End4-pC with tracked patches and two presets.')
         print('Would back up owned config, preserve saved theme/state, and install scoped launchers.')
         print('No packages, KDE settings, Neovim, credentials or sessions would be changed.')
+        print('Help & shortcuts selection: ' + selection.stdout.strip())
     else:
-        install(Path.home(), args.adopt_trial)
+        install(Path.home(), args.adopt_trial, feature_args)

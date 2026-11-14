@@ -1,0 +1,6 @@
+{
+  "modules/ii/shortcutGuide/GuideBindings.js": "GuideBindings.js",
+  "modules/ii/shortcutGuide/GuideState.qml": "GuideState.qml",
+  "modules/ii/shortcutGuide/ShortcutGuide.qml": "ShortcutGuide.qml",
+  "modules/ii/bar/ShortcutGuideButton.qml": "ShortcutGuideButton.qml"
+}
