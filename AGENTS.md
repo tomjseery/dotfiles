@@ -25,4 +25,4 @@ Read the relevant folder rules before editing:
 ## Checks and agent files
 - Run checks affected by the change; use `bash -n` and available ShellCheck for Bash edits.
 - Keep instructions brief and local. Put usage details in the owning README; [layout](README.md).
-- Edit `AGENTS.md`; each `CLAUDE.md` must be a sibling symlink to it.
+- Edit `AGENTS.md`; each `CLAUDE.md` contains only `@AGENTS.md`, importing its sibling. Never use a symlink: a Windows checkout without symlink support turns it into a file holding the text `AGENTS.md`.
